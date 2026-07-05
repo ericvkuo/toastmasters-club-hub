@@ -1,0 +1,121 @@
+{
+  "$schema": "./club.config.schema.json",
+  "configVersion": 1,
+  "clubId": "china-5844-67",
+
+  "identity": {
+    "nameEn": "CHINA Toastmasters Club, Taiwan (R.O.C.)",
+    "nameZh": "中華英語國際演講會",
+    "shortNameEn": "CHINA Toastmasters",
+    "shortNameZh": "中華演講會",
+    "clubNo": "5844-67",
+    "district": "67",
+    "foundedYear": 1985,
+    "sinceLabel": "Since 1985",
+    "campaignWordmark": "CHANGE IN ACTION",
+    "logoPath": "/assets/toastmasters-logo.svg",
+    "logoTagline": "WHERE LEADERS ARE MADE"
+  },
+
+  "meeting": {
+    "patternEn": "Every 2nd & 4th Thursday, 18:45-21:15",
+    "patternZh": "每月第二、四個星期四 18:45-21:15",
+    "timeRange": "18:45-21:15",
+    "venueZh": "台北市基隆路一段 333號27樓 2703室（國貿大樓 資誠會計師事務所）",
+    "venueEn": "Room 2703, 27F, No.333, Sec.1, Keelung Rd, Taipei (International Trade Building)",
+    "admissionEn": "NT$100 for guest, NT$50 for student, free for member",
+    "admissionZh": "來賓 NT$100，學生 NT$50，會員免費",
+    "email": "CHINA@toastmasters.org.tw"
+  },
+
+  "i18n": {
+    "defaultLocale": "en",
+    "locales": ["en", "zh"],
+    "localeLabels": { "en": "EN", "zh": "中文" }
+  },
+
+  "ui": {
+    "joinCtaEn": "Join Us NOW!",
+    "joinCtaZh": "立即加入！",
+    "joinBlurbEn": "Talk to club officers for member benefits!",
+    "joinBlurbZh": "歡迎洽詢幹部了解會員福利！"
+  },
+
+  "openRoleMarker": "Still available!",
+
+  "roles": [
+    { "key": "TME", "labelEn": "Toastmaster of the Evening", "labelZh": "晚會主席", "scope": "meeting" },
+    { "key": "Receptionist", "labelEn": "Receptionist", "labelZh": "招待", "scope": "meeting" },
+    { "key": "Timer", "labelEn": "Timer", "labelZh": "計時員", "scope": "meeting" },
+    { "key": "AhBoard", "labelEn": "Ah Counter & Boardwriter", "labelZh": "贅詞統計暨白板記錄", "scope": "meeting" },
+    { "key": "VotePhoto", "labelEn": "Vote Counter & Photographer", "labelZh": "計票暨攝影", "scope": "meeting" },
+    { "key": "LE", "labelEn": "Language Evaluator", "labelZh": "用語評估", "scope": "meeting" },
+    { "key": "Speaker", "labelEn": "Prepared Speaker", "labelZh": "預備演講者", "scope": "row", "multiple": true },
+    { "key": "TableTopics", "labelEn": "Table Topics Master", "labelZh": "即席演講主持", "scope": "meeting" },
+    { "key": "GE", "labelEn": "General Evaluator", "labelZh": "總評估", "scope": "meeting" },
+    { "key": "IE", "labelEn": "Individual Evaluator", "labelZh": "個別評估", "scope": "row", "multiple": true },
+    { "key": "Quiz", "labelEn": "Quiz Master", "labelZh": "機智問答主持", "scope": "meeting" },
+    { "key": "VarietySession", "labelEn": "Variety Session", "labelZh": "多元時段", "scope": "meeting" }
+  ],
+
+  "programRowTypes": [
+    { "key": "opening", "labelEn": "Opening / Logistics", "labelZh": "開場／行政" },
+    { "key": "prepared_speech", "labelEn": "Prepared Speech", "labelZh": "預備演講" },
+    { "key": "table_topics", "labelEn": "Table Topics", "labelZh": "即席演講" },
+    { "key": "evaluation", "labelEn": "Evaluation", "labelZh": "評估" },
+    { "key": "break", "labelEn": "Break / Intermission", "labelZh": "中場休息" },
+    { "key": "variety", "labelEn": "Variety Session", "labelZh": "多元時段" },
+    { "key": "quiz", "labelEn": "Quiz Session", "labelZh": "機智問答" },
+    { "key": "custom", "labelEn": "Custom", "labelZh": "自訂" }
+  ],
+
+  "programRowTemplate": [
+    { "time": "6:45", "minutes": "15", "rowType": "opening", "programLabel": "Registration and Reception", "highlight": false },
+    { "time": "7:03", "minutes": "2", "rowType": "opening", "programLabel": "Calling the meeting to order", "highlight": false },
+    { "time": "7:05", "minutes": "3", "rowType": "opening", "programLabel": "Words of welcome, guests introduction", "highlight": false },
+    { "time": "7:09", "minutes": "3", "rowType": "opening", "programLabel": "Toastmaster of the Evening", "highlight": false },
+    { "time": "7:13", "minutes": "1", "rowType": "opening", "programLabel": "Timer", "highlight": false },
+    { "time": "7:15", "minutes": "1", "rowType": "opening", "programLabel": "Ah Counter & Boardwriter", "highlight": false },
+    { "time": "7:17", "minutes": "1", "rowType": "opening", "programLabel": "Vote Counter", "highlight": false },
+    { "time": "7:19", "minutes": "1", "rowType": "prepared_speech", "programLabel": "Manual Speech", "highlight": true },
+    { "time": "7:21", "minutes": "40", "rowType": "table_topics", "programLabel": "Table Topics Workshop", "highlight": false },
+    { "time": "8:02", "minutes": "15", "rowType": "break", "programLabel": "Birthday Celebration & Group Photo & Intermission", "highlight": true },
+    { "time": "8:18", "minutes": "1", "rowType": "opening", "programLabel": "Toastmaster of the Evening", "highlight": false },
+    { "time": "8:20", "minutes": "15", "rowType": "table_topics", "programLabel": "Table Topics Session", "highlight": false },
+    { "time": "8:36", "minutes": "10", "rowType": "evaluation", "programLabel": "Evaluation for Table Topics Session", "highlight": false },
+    { "time": "8:47", "minutes": "1", "rowType": "evaluation", "programLabel": "General Evaluation", "highlight": true },
+    { "time": "8:49", "minutes": "1", "rowType": "opening", "programLabel": "Timer and Ah Counter's Report", "highlight": false },
+    { "time": "8:51", "minutes": "3-5", "rowType": "quiz", "programLabel": "Quiz Session", "highlight": false },
+    { "time": "8:57", "minutes": "3-5", "rowType": "evaluation", "programLabel": "General Evaluation", "highlight": false },
+    { "time": "9:03", "minutes": "1", "rowType": "opening", "programLabel": "Vote for the Best", "highlight": false },
+    { "time": "9:05", "minutes": "5", "rowType": "opening", "programLabel": "TME (Feedback from the guests)", "highlight": false },
+    { "time": "9:11", "minutes": "3", "rowType": "opening", "programLabel": "Awards, Announcements", "highlight": false },
+    { "time": "9:15", "minutes": "", "rowType": "opening", "programLabel": "Meeting Adjournment", "highlight": false }
+  ],
+
+  "officerRoles": [
+    { "key": "president", "labelEn": "President", "labelZh": "會長", "hasDeputy": false },
+    { "key": "vpe", "labelEn": "Vice President Education", "labelZh": "教育副會長", "hasDeputy": true },
+    { "key": "vpm", "labelEn": "Vice President Membership", "labelZh": "會員副會長", "hasDeputy": true },
+    { "key": "vpr", "labelEn": "Vice President Relations", "labelZh": "公關副會長", "hasDeputy": true },
+    { "key": "secretary", "labelEn": "Secretary", "labelZh": "秘書", "hasDeputy": true },
+    { "key": "treasurer", "labelEn": "Treasurer", "labelZh": "財務", "hasDeputy": true },
+    { "key": "saa", "labelEn": "Sergeant-at-Arms", "labelZh": "糾察", "hasDeputy": true }
+  ],
+
+  "timeControlDefaults": [
+    { "category": "Table Topics", "categoryZh": "即席演講", "maxLabel": "Up to 2 minutes", "green": "1:00", "yellow": "1:30", "red": "2:00", "bell": "2:30" },
+    { "category": "Prepared Speech", "categoryZh": "預備演講", "maxLabel": "Usually up to 7 minutes, refer to speech manuals", "green": "5:00", "yellow": "6:00", "red": "7:00", "bell": "7:30", "note": "For 6-minute talk: 4=Green, 5=Yellow, 6=Red, 6:30 Bell" },
+    { "category": "Individual Evaluations", "categoryZh": "個別評估", "maxLabel": "Up to 3 minutes", "green": "2:00", "yellow": "2:30", "red": "3:00", "bell": "3:30" },
+    { "category": "General/Language Evaluator Report", "categoryZh": "總評估／用語評估", "maxLabel": "Up to 5 minutes", "green": "3:00", "yellow": "4:00", "red": "5:00", "bell": "5:30" }
+  ],
+
+  "socialKinds": [
+    { "kind": "email", "labelEn": "Email", "labelZh": "電子郵件" },
+    { "kind": "fb", "labelEn": "Facebook", "labelZh": "臉書" },
+    { "kind": "line", "labelEn": "LINE", "labelZh": "LINE" },
+    { "kind": "ig", "labelEn": "Instagram", "labelZh": "Instagram" },
+    { "kind": "evoting", "labelEn": "E-Voting", "labelZh": "電子投票" },
+    { "kind": "membership", "labelEn": "Membership Registration", "labelZh": "會員註冊" }
+  ]
+}

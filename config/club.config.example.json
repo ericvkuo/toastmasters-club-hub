@@ -1,0 +1,90 @@
+{
+  "$schema": "./club.config.schema.json",
+  "configVersion": 1,
+
+  "// clubId": "Stable slug for your club. Must match the clubs.id you seed in Supabase.",
+  "clubId": "your-club-slug",
+
+  "identity": {
+    "// nameEn": "Full English club name as it appears on your agenda header.",
+    "nameEn": "Your Toastmasters Club, City (Country)",
+    "nameZh": "你的演講會中文名稱（若無可留空字串）",
+    "shortNameEn": "Your Club",
+    "shortNameZh": "你的會",
+    "clubNo": "0000-00",
+    "district": "00",
+    "foundedYear": 2000,
+    "sinceLabel": "Since 2000",
+    "// campaignWordmark": "Big two-tone title shown on the agenda (a season slogan). Falls back to the meeting theme if empty.",
+    "campaignWordmark": "YOUR SEASON THEME",
+    "// logoPath": "Path under /public, e.g. /assets/your-logo.svg",
+    "logoPath": "/assets/toastmasters-logo.svg",
+    "logoTagline": "WHERE LEADERS ARE MADE"
+  },
+
+  "meeting": {
+    "patternEn": "Every 1st & 3rd Tuesday, 19:00-21:00",
+    "patternZh": "",
+    "timeRange": "19:00-21:00",
+    "venueZh": "",
+    "venueEn": "Your venue address",
+    "admissionEn": "Free for guests",
+    "admissionZh": "",
+    "email": "yourclub@toastmasters.org"
+  },
+
+  "i18n": {
+    "// defaultLocale": "One of the entries in locales.",
+    "defaultLocale": "en",
+    "locales": ["en"],
+    "localeLabels": { "en": "EN" }
+  },
+
+  "ui": {
+    "joinCtaEn": "Join Us NOW!",
+    "joinCtaZh": "",
+    "joinBlurbEn": "Talk to club officers for member benefits!",
+    "joinBlurbZh": ""
+  },
+
+  "// openRoleMarker": "Text shown for an unfilled role slot.",
+  "openRoleMarker": "Still available!",
+
+  "// roles": "The set of meeting roles your club tracks. key is stored in the DB; labels are display-only. scope 'meeting' = one per meeting; scope 'row' with multiple:true = one per program row (e.g. speakers).",
+  "roles": [
+    { "key": "TME", "labelEn": "Toastmaster of the Evening", "labelZh": "", "scope": "meeting" },
+    { "key": "Timer", "labelEn": "Timer", "labelZh": "", "scope": "meeting" },
+    { "key": "Speaker", "labelEn": "Prepared Speaker", "labelZh": "", "scope": "row", "multiple": true }
+  ],
+
+  "// programRowTypes": "Allowed row_type values + how they read in the builder.",
+  "programRowTypes": [
+    { "key": "opening", "labelEn": "Opening / Logistics", "labelZh": "" },
+    { "key": "prepared_speech", "labelEn": "Prepared Speech", "labelZh": "" },
+    { "key": "table_topics", "labelEn": "Table Topics", "labelZh": "" },
+    { "key": "evaluation", "labelEn": "Evaluation", "labelZh": "" },
+    { "key": "break", "labelEn": "Break / Intermission", "labelZh": "" },
+    { "key": "custom", "labelEn": "Custom", "labelZh": "" }
+  ],
+
+  "// programRowTemplate": "Default rows pre-filled when an officer creates a new meeting. Officers can add/remove/reorder freely afterwards.",
+  "programRowTemplate": [
+    { "time": "7:00", "minutes": "10", "rowType": "opening", "programLabel": "Registration and Reception", "highlight": false }
+  ],
+
+  "// officerRoles": "Your club's officer team rows for the Officers page.",
+  "officerRoles": [
+    { "key": "president", "labelEn": "President", "labelZh": "", "hasDeputy": false }
+  ],
+
+  "// timeControlDefaults": "Seeds the editable time-control rules block.",
+  "timeControlDefaults": [
+    { "category": "Prepared Speech", "categoryZh": "", "maxLabel": "Up to 7 minutes", "green": "5:00", "yellow": "6:00", "red": "7:00", "bell": "7:30" }
+  ],
+
+  "// socialKinds": "Which social / link kinds appear in footers and the Join page.",
+  "socialKinds": [
+    { "kind": "email", "labelEn": "Email", "labelZh": "" },
+    { "kind": "fb", "labelEn": "Facebook", "labelZh": "" }
+  ]
+}
