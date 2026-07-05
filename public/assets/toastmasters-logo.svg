@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Club emblem">
+  <!-- Generic placeholder emblem. Replace with your club's real logo file. -->
+  <circle cx="60" cy="60" r="58" fill="#004165"/>
+  <circle cx="60" cy="60" r="46" fill="#7b1f3a"/>
+  <circle cx="60" cy="60" r="34" fill="#004165"/>
+  <g fill="none" stroke="#ffffff" stroke-width="2">
+    <ellipse cx="60" cy="60" rx="20" ry="34"/>
+    <ellipse cx="60" cy="60" rx="34" ry="20"/>
+    <line x1="26" y1="60" x2="94" y2="60"/>
+    <line x1="60" y1="26" x2="60" y2="94"/>
+  </g>
+</svg>

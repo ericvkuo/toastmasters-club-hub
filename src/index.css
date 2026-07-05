@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--tm-font-body);
+  color: var(--tm-brand-ink);
+  background: #f3f4f6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--tm-font-heading);
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
+   PRINT — dedicated 2-page A4 export mode for the agenda.
+   Screen stays mobile-first; this only governs the printed sheet.
+   ────────────────────────────────────────────────────────────────────────── */
+@media print {
+  @page {
+    size: A4;
+    margin: 11mm;
+  }
+
+  html, body, #root {
+    height: auto;
+    background: #ffffff;
+  }
+
+  /* Hide everything that isn't the printable agenda. */
+  [data-print-hide] {
+    display: none !important;
+  }
+
+  /* Ensure brand fills / colored cells actually print. */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* The agenda print root: drop screen chrome, fit A4. */
+  [data-print-root] {
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    max-width: none !important;
+    width: 100% !important;
+    background: #ffffff !important;
+  }
+
+  /* Each A4 page. */
+  .print-page {
+    page-break-after: always;
+    break-after: page;
+  }
+  .print-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+
+  /* Don't split rows / cards across a page boundary. */
+  tr,
+  .avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* On screen the agenda is scaled into a frame; reset for print. */
+  .agenda-screen-scale {
+    transform: none !important;
+    width: auto !important;
+  }
+}
