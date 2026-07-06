@@ -7,13 +7,13 @@ compose these; the big domain component is `AgendaRenderer` (its own
 | Component | File | Purpose |
 | --- | --- | --- |
 | `Layout` | `Layout.tsx` | App shell: `<Nav/>` + routed `<Outlet/>` + `<Footer/>`. |
-| `Nav` | `Nav.tsx` | Responsive nav, locale toggle, auth links (Sign in / Dashboard / Admin / Sign out). Labels are generic, not club-specific. |
-| `Footer` | `Footer.tsx` | Club name, club no, email — all from config. Hidden on print. |
+| `Nav` | `Nav.tsx` | Responsive nav, locale toggle, auth links (Sign in / Dashboard / Admin / Sign out). Labels are generic, not club-specific. Light sticky translucent header (blurred backdrop); active link gets an accent-color underline; locale toggle is a segmented pill; mobile menu is a light panel with 44px-tall rows. |
+| `Footer` | `Footer.tsx` | Club name, club no, email — all from config. Hidden on print. Solid brand-blue bar. |
 | `Logo` | `Logo.tsx` | Renders `identity.logoPath`; falls back to a text emblem if the image fails. |
-| `Avatar` | `Avatar.tsx` | Headshot with initials fallback (Officers/Members). |
-| `PersonPicker` | `PersonPicker.tsx` | Roster dropdown **or** free-text; emits `{personId, personName}`. Used by planning grid, builder, officer team. |
-| `Page` | `Page.tsx` | `PageContainer` + `PageTitle` layout helpers. |
-| `ProtectedRoute` | `ProtectedRoute.tsx` | Role-gates a route by `minRole`; redirects guests to `/login`. |
+| `Avatar` | `Avatar.tsx` | Headshot with initials fallback (Officers/Members); both get a hairline ring. |
+| `PersonPicker` | `PersonPicker.tsx` | Roster dropdown **or** free-text; emits `{personId, personName}`. Used by planning grid, builder, officer team. Styled as a rounded, hairline-bordered control with a brand focus ring. |
+| `Page` | `Page.tsx` | `PageContainer` (max-w-6xl, responsive padding) + `PageTitle` (bold brand-colored heading) layout helpers. |
+| `ProtectedRoute` | `ProtectedRoute.tsx` | Role-gates a route by `minRole`; redirects guests to `/login`. The "sign-in unavailable" / "not authorized" states render as a centered heading with an amber or red notice box. |
 | `AgendaRenderer` | `AgendaRenderer.tsx` | **Pure** 2-page agenda renderer. See [the contract](../architecture/agenda-renderer.md). |
 
 ## Supporting modules in `src/lib/`

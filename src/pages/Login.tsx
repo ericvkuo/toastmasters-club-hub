@@ -24,7 +24,7 @@ export default function Login() {
       <PageContainer>
         <div className="max-w-md mx-auto text-center py-12">
           <h1 className="font-heading font-bold text-2xl text-brand">Sign-in unavailable</h1>
-          <p className="mt-2 text-gray-600">
+          <p className="mt-2 text-brand-muted">
             This preview build has no backend configured. Configure Supabase
             (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY) to enable sign-in.
           </p>
@@ -56,25 +56,25 @@ export default function Login() {
 
   return (
     <PageContainer>
-      <div className="max-w-md mx-auto bg-white rounded-lg shadow-sm border p-8 mt-6">
+      <div className="max-w-md mx-auto mt-6 rounded-xl border border-brand-ink/10 bg-brand-surface p-6 shadow-sm sm:p-8">
         <div className="flex flex-col items-center text-center">
           <Logo className="h-16 w-16 mb-3" />
           <h1 className="font-heading font-bold text-xl text-brand">
             {pickLocale(locale, 'Member Sign In', '會員登入')}
           </h1>
-          <p className="text-sm text-gray-500 mt-1">
+          <p className="mt-1 text-sm text-brand-muted">
             {pickLocale(locale, 'Choose how to sign in.', '選擇登入方式。')}
           </p>
         </div>
 
         {error && (
-          <div className="mt-4 text-sm text-red-700 bg-red-50 border border-red-200 rounded px-3 py-2">
+          <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
             {error}
           </div>
         )}
 
         {sent ? (
-          <div className="mt-6 text-center text-sm text-green-700 bg-green-50 border border-green-200 rounded px-3 py-4">
+          <div className="mt-6 rounded-lg border border-green-200 bg-green-50 px-3.5 py-2.5 text-center text-sm text-green-700">
             {pickLocale(
               locale,
               `We sent a sign-in link to ${email}. Check your inbox.`,
@@ -86,7 +86,7 @@ export default function Login() {
             <button
               onClick={onGoogle}
               disabled={busy}
-              className="mt-6 w-full flex items-center justify-center gap-2 border rounded-md py-2.5 font-medium hover:bg-gray-50 disabled:opacity-50"
+              className="mt-6 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-brand-ink/15 bg-brand-surface px-4 py-2.5 text-sm font-semibold text-brand-ink transition-colors hover:bg-brand/5 disabled:opacity-50"
             >
               <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden>
                 <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.6 2.4 30.1 0 24 0 14.6 0 6.4 5.4 2.5 13.2l7.9 6.1C12.2 13.2 17.6 9.5 24 9.5z"/>
@@ -97,10 +97,10 @@ export default function Login() {
               {pickLocale(locale, 'Continue with Google', '使用 Google 登入')}
             </button>
 
-            <div className="my-5 flex items-center gap-3 text-xs text-gray-400">
-              <span className="flex-1 h-px bg-gray-200" />
+            <div className="my-5 flex items-center gap-3 text-xs text-brand-muted">
+              <span className="h-px flex-1 bg-brand-ink/10" />
               {pickLocale(locale, 'or', '或')}
-              <span className="flex-1 h-px bg-gray-200" />
+              <span className="h-px flex-1 bg-brand-ink/10" />
             </div>
 
             <form onSubmit={onEmail} className="space-y-3">
@@ -110,12 +110,12 @@ export default function Login() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder={pickLocale(locale, 'you@example.com', 'you@example.com')}
-                className="w-full border rounded-md px-3 py-2.5"
+                className="w-full rounded-lg border border-brand-ink/15 bg-brand-surface px-3.5 py-2.5 text-sm text-brand-ink placeholder:text-brand-muted/70 transition focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25"
               />
               <button
                 type="submit"
                 disabled={busy}
-                className="w-full bg-brand text-white rounded-md py-2.5 font-medium hover:opacity-90 disabled:opacity-50"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-brand/90 disabled:opacity-50"
               >
                 {pickLocale(locale, 'Email me a magic link', '寄送登入連結')}
               </button>

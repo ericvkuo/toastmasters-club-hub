@@ -25,7 +25,7 @@ export default function Avatar({
   if (!src || failed) {
     return (
       <div
-        className="flex items-center justify-center rounded-full bg-brand/10 text-brand font-heading font-semibold"
+        className="flex items-center justify-center rounded-full bg-brand/10 text-brand font-heading font-semibold ring-1 ring-brand-ink/10"
         style={{ ...dim, fontSize: size * 0.36 }}
         aria-label={name}
       >
@@ -38,7 +38,7 @@ export default function Avatar({
       src={src}
       alt={name}
       style={dim}
-      className="rounded-full object-cover"
+      className="rounded-full object-cover ring-1 ring-brand-ink/10"
       onError={() => setFailed(true)}
     />
   )

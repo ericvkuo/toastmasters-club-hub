@@ -18,48 +18,67 @@ import { club } from '@/lib/config'
 import type { ProgramRow, Speech, Person } from '@/lib/types'
 import PersonPicker from '@/components/PersonPicker'
 
+const inputClass =
+  'w-full rounded-lg border border-brand-ink/15 bg-brand-surface px-3.5 py-2.5 text-sm text-brand-ink placeholder:text-brand-muted/70 transition focus:border-brand focus:ring-2 focus:ring-brand/25 focus:outline-none'
+const labelClass = 'mb-1 block text-xs font-semibold uppercase tracking-wide text-brand-muted'
+const secondaryBtnClass =
+  'inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-brand-ink/15 bg-brand-surface px-3 py-1.5 text-xs font-semibold text-brand-ink transition-colors hover:bg-brand/5 disabled:opacity-40'
+const destructiveBtnClass =
+  'inline-flex min-h-9 items-center justify-center gap-2 rounded-lg border border-red-200 bg-brand-surface px-3 py-1.5 text-xs font-semibold text-red-700 transition-colors hover:bg-red-50'
+const checkboxClass = 'h-4 w-4 rounded border-brand-ink/25 text-brand focus:ring-2 focus:ring-brand/25'
+
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <section className="bg-white border rounded-lg p-5 mt-5">
-      <h2 className="font-heading font-bold text-brand mb-3">{title}</h2>
+    <section className="mt-8 rounded-xl border border-brand-ink/10 bg-brand-surface p-5 shadow-sm sm:p-6">
+      <h2 className="font-heading text-xl font-bold tracking-tight text-brand-ink mb-4">{title}</h2>
       {children}
     </section>
+  )
+}
+
+function Field({ label, className = '', children }: { label: string; className?: string; children: React.ReactNode }) {
+  return (
+    <label className={`block text-sm ${className}`}>
+      <span className={labelClass}>{label}</span>
+      {children}
+    </label>
   )
 }
 
 function SpeechEditor({ rowId, speeches, onChanged }: { rowId: string; speeches: Speech[]; onChanged: () => void }) {
   const rowSpeeches = speeches.filter((s) => s.program_row_id === rowId).sort((a, b) => a.slot - b.slot)
   return (
-    <div className="mt-2 pl-3 border-l-2 border-brand/20 space-y-2">
+    <div className="mt-3 space-y-3 border-l-2 border-brand/15 pl-4">
       {rowSpeeches.map((s) => (
-        <div key={s.id} className="grid sm:grid-cols-5 gap-2 items-center">
+        <div key={s.id} className="grid gap-3 sm:grid-cols-5 sm:items-center">
           <input
-            className="border rounded px-2 py-1 text-sm"
+            className={inputClass}
             defaultValue={s.speaker_name ?? ''}
             placeholder={`Speaker ${s.slot}`}
             onBlur={(e) => updateSpeech(s.id, { speaker_name: e.target.value, is_open: !e.target.value }).then(onChanged)}
           />
           <input
-            className="border rounded px-2 py-1 text-sm"
+            className={inputClass}
             defaultValue={s.title ?? ''}
             placeholder="Title"
             onBlur={(e) => updateSpeech(s.id, { title: e.target.value })}
           />
           <input
-            className="border rounded px-2 py-1 text-sm"
+            className={inputClass}
             defaultValue={s.pathway_text ?? ''}
             placeholder="Pathway / project (free text)"
             onBlur={(e) => updateSpeech(s.id, { pathway_text: e.target.value })}
           />
           <input
-            className="border rounded px-2 py-1 text-sm"
+            className={inputClass}
             defaultValue={s.time_range ?? ''}
             placeholder="Time range"
             onBlur={(e) => updateSpeech(s.id, { time_range: e.target.value })}
           />
-          <label className="text-xs flex items-center gap-1">
+          <label className="flex items-center gap-2 text-xs font-medium text-brand-ink">
             <input
               type="checkbox"
+              className={checkboxClass}
               defaultChecked={s.is_open}
               onChange={(e) => updateSpeech(s.id, { is_open: e.target.checked }).then(onChanged)}
             />
@@ -68,7 +87,7 @@ function SpeechEditor({ rowId, speeches, onChanged }: { rowId: string; speeches:
         </div>
       ))}
       <button
-        className="text-xs text-brand hover:underline"
+        className={secondaryBtnClass}
         onClick={() => createSpeech(rowId, rowSpeeches.length + 1).then(onChanged)}
       >
         + Add speaker slot
@@ -93,28 +112,28 @@ function RowEditor({
   onChanged: () => void
 }) {
   return (
-    <div className={`border rounded-md p-3 ${row.highlight ? 'bg-brand-highlight/30' : ''}`}>
-      <div className="grid sm:grid-cols-12 gap-2 items-center">
+    <div className={`rounded-lg border border-brand-ink/10 p-4 ${row.highlight ? 'bg-brand-highlight/30' : 'bg-brand-surface'}`}>
+      <div className="grid gap-3 sm:grid-cols-12 sm:items-center">
         <input
-          className="border rounded px-2 py-1 text-sm sm:col-span-1"
+          className={`${inputClass} sm:col-span-1`}
           defaultValue={row.time ?? ''}
           placeholder="Time"
           onBlur={(e) => updateProgramRow(row.id, { time: e.target.value })}
         />
         <input
-          className="border rounded px-2 py-1 text-sm sm:col-span-1"
+          className={`${inputClass} sm:col-span-1`}
           defaultValue={row.minutes ?? ''}
           placeholder="min"
           onBlur={(e) => updateProgramRow(row.id, { minutes: e.target.value })}
         />
         <input
-          className="border rounded px-2 py-1 text-sm sm:col-span-4"
+          className={`${inputClass} sm:col-span-4`}
           defaultValue={row.program_label}
           placeholder="Program item"
           onBlur={(e) => updateProgramRow(row.id, { program_label: e.target.value })}
         />
         <select
-          className="border rounded px-2 py-1 text-sm sm:col-span-2"
+          className={`${inputClass} sm:col-span-2`}
           defaultValue={row.row_type}
           onChange={(e) => updateProgramRow(row.id, { row_type: e.target.value }).then(onChanged)}
         >
@@ -136,17 +155,18 @@ function RowEditor({
           />
         </div>
       </div>
-      <div className="flex items-center gap-3 mt-2 text-xs">
-        <label className="flex items-center gap-1">
+      <div className="mt-3 flex flex-wrap items-center gap-4">
+        <label className="flex items-center gap-2 text-xs font-medium text-brand-ink">
           <input
             type="checkbox"
+            className={checkboxClass}
             defaultChecked={row.highlight}
             onChange={(e) => updateProgramRow(row.id, { highlight: e.target.checked }).then(onChanged)}
           />
           Highlight
         </label>
         <button
-          className="text-red-600 hover:underline ml-auto"
+          className={`${destructiveBtnClass} ml-auto`}
           onClick={() => deleteById('program_rows', row.id).then(onChanged)}
         >
           Delete row
@@ -165,8 +185,9 @@ export default function MeetingBuilder() {
   const people = useAsync(() => getPeople(), [])
   const [saving, setSaving] = useState(false)
 
-  if (bundle.loading) return <p className="text-gray-500">Loading…</p>
-  if (!bundle.data || !id) return <p className="text-gray-500">Meeting not found.</p>
+  if (bundle.loading) return <p className="py-12 text-center text-sm text-brand-muted">Loading…</p>
+  if (!bundle.data || !id)
+    return <p className="py-12 text-center text-sm text-brand-muted">Meeting not found.</p>
 
   const { meeting, programRows, assignments, speeches, award, featured } = bundle.data
   const rows = [...programRows].sort((a, b) => a.sort_order - b.sort_order)
@@ -192,43 +213,42 @@ export default function MeetingBuilder() {
 
   return (
     <div>
-      <Link to="/admin/meetings" className="text-sm text-brand hover:underline">
+      <Link
+        to="/admin/meetings"
+        className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline underline-offset-4"
+      >
         ← All meetings
       </Link>
 
       {/* Meeting meta */}
       <Section title={`Meeting #${meeting.meeting_no}`}>
         <div className="grid sm:grid-cols-2 gap-3">
-          <label className="text-sm">
-            Meeting No.
+          <Field label="Meeting No.">
             <input
               type="number"
-              className="border rounded px-2 py-1 w-full"
+              className={inputClass}
               defaultValue={meeting.meeting_no}
               onBlur={(e) => updateMeeting(meeting.id, { meeting_no: Number(e.target.value) })}
             />
-          </label>
-          <label className="text-sm">
-            Date
+          </Field>
+          <Field label="Date">
             <input
               type="date"
-              className="border rounded px-2 py-1 w-full"
+              className={inputClass}
               defaultValue={meeting.date}
               onBlur={(e) => updateMeeting(meeting.id, { date: e.target.value })}
             />
-          </label>
-          <label className="text-sm">
-            Theme
+          </Field>
+          <Field label="Theme">
             <input
-              className="border rounded px-2 py-1 w-full"
+              className={inputClass}
               defaultValue={meeting.theme ?? ''}
               onBlur={(e) => updateMeeting(meeting.id, { theme: e.target.value })}
             />
-          </label>
-          <label className="text-sm">
-            Status
+          </Field>
+          <Field label="Status">
             <select
-              className="border rounded px-2 py-1 w-full"
+              className={inputClass}
               defaultValue={meeting.status}
               onChange={(e) => updateMeeting(meeting.id, { status: e.target.value as never })}
             >
@@ -236,43 +256,40 @@ export default function MeetingBuilder() {
               <option value="no_meeting">No meeting</option>
               <option value="special">Special</option>
             </select>
-          </label>
-          <label className="text-sm sm:col-span-2">
-            Question
+          </Field>
+          <Field label="Question" className="sm:col-span-2">
             <input
-              className="border rounded px-2 py-1 w-full"
+              className={inputClass}
               defaultValue={meeting.question ?? ''}
               onBlur={(e) => updateMeeting(meeting.id, { question: e.target.value })}
             />
-          </label>
-          <label className="text-sm">
-            Attend members
+          </Field>
+          <Field label="Attend members">
             <input
               type="number"
-              className="border rounded px-2 py-1 w-full"
+              className={inputClass}
               defaultValue={meeting.attend_members ?? ''}
               onBlur={(e) =>
                 updateMeeting(meeting.id, { attend_members: e.target.value ? Number(e.target.value) : null })
               }
             />
-          </label>
-          <label className="text-sm">
-            Attend guests
+          </Field>
+          <Field label="Attend guests">
             <input
               type="number"
-              className="border rounded px-2 py-1 w-full"
+              className={inputClass}
               defaultValue={meeting.attend_guests ?? ''}
               onBlur={(e) =>
                 updateMeeting(meeting.id, { attend_guests: e.target.value ? Number(e.target.value) : null })
               }
             />
-          </label>
+          </Field>
         </div>
       </Section>
 
       {/* Program builder */}
       <Section title="Program">
-        <div className="space-y-2">
+        <div className="space-y-3">
           {rows.map((row, i) => (
             <div key={row.id}>
               <RowEditor
@@ -284,16 +301,16 @@ export default function MeetingBuilder() {
                 onChanged={bundle.reload}
               />
               {/* Reorder buttons wired here (RowEditor's are presentational). */}
-              <div className="flex gap-2 justify-end mt-1">
+              <div className="flex gap-2 justify-end mt-2">
                 <button
-                  className="text-xs text-gray-500 hover:text-brand disabled:opacity-30"
+                  className={secondaryBtnClass}
                   disabled={i === 0}
                   onClick={() => move('up', i)}
                 >
                   Move up
                 </button>
                 <button
-                  className="text-xs text-gray-500 hover:text-brand disabled:opacity-30"
+                  className={secondaryBtnClass}
                   disabled={i === rows.length - 1}
                   onClick={() => move('down', i)}
                 >
@@ -303,7 +320,10 @@ export default function MeetingBuilder() {
             </div>
           ))}
         </div>
-        <button onClick={addRow} className="mt-3 bg-brand text-white text-sm rounded px-3 py-1.5">
+        <button
+          onClick={addRow}
+          className={`${secondaryBtnClass} mt-4 min-h-11 px-4 py-2.5 text-sm`}
+        >
           + Add program row
         </button>
       </Section>
@@ -320,10 +340,9 @@ export default function MeetingBuilder() {
               ['best_session_master', 'Best Session Master'],
             ] as const
           ).map(([field, label]) => (
-            <label key={field} className="text-sm">
-              {label}
+            <Field key={field} label={label}>
               <input
-                className="border rounded px-2 py-1 w-full"
+                className={inputClass}
                 defaultValue={(award?.[field] as string) ?? ''}
                 disabled={saving}
                 onBlur={async (e) => {
@@ -333,7 +352,7 @@ export default function MeetingBuilder() {
                   bundle.reload()
                 }}
               />
-            </label>
+            </Field>
           ))}
         </div>
       </Section>
@@ -341,18 +360,16 @@ export default function MeetingBuilder() {
       {/* Featured */}
       <Section title="Featured Block">
         <div className="grid gap-3">
-          <label className="text-sm">
-            Title (format: "Eyebrow|Person line")
+          <Field label='Title (format: "Eyebrow|Person line")'>
             <input
-              className="border rounded px-2 py-1 w-full"
+              className={inputClass}
               defaultValue={featured?.title ?? ''}
               onBlur={(e) => upsertFeatured(meeting.id, { title: e.target.value }).then(bundle.reload)}
             />
-          </label>
-          <label className="text-sm">
-            Credentials (one per line)
+          </Field>
+          <Field label="Credentials (one per line)">
             <textarea
-              className="border rounded px-2 py-1 w-full"
+              className={inputClass}
               rows={3}
               defaultValue={(featured?.credentials ?? []).join('\n')}
               onBlur={(e) =>
@@ -361,16 +378,15 @@ export default function MeetingBuilder() {
                 }).then(bundle.reload)
               }
             />
-          </label>
-          <label className="text-sm">
-            Description
+          </Field>
+          <Field label="Description">
             <textarea
-              className="border rounded px-2 py-1 w-full"
+              className={inputClass}
               rows={4}
               defaultValue={featured?.description ?? ''}
               onBlur={(e) => upsertFeatured(meeting.id, { description: e.target.value }).then(bundle.reload)}
             />
-          </label>
+          </Field>
         </div>
       </Section>
     </div>

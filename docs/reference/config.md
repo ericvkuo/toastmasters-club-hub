@@ -138,7 +138,12 @@ Colors and fonts are **not** in this JSON — they live in
 | `colors.brand` | `bg-brand` | `#004165` |
 | `colors.brandAccent` | `text-brand-accent` | `#A6093D` |
 | `colors.brandHighlight` | `bg-brand-highlight` | `#9fc1e8` |
+| `colors.surfaceMuted` | `bg-surface-muted` | `#f3f5f9` — app/page background behind cards |
 | `colors.tableHead` | `bg-table-head` | `#5b8fc7` |
 | `colors.tableZebra` | `bg-table-zebra` | `#dfe7f3` |
 | `colors.brandInk` / `brandSurface` / `brandMuted` | ink/surface/muted | — |
-| `fonts.heading` / `fonts.body` | `font-heading` / `font-body` | system sans + CJK |
+| `fonts.heading` / `fonts.body` | `font-heading` / `font-body` | Inter (self-hosted under `public/fonts/`) + system sans + CJK fallback |
+
+> Colors must be 6-digit hex (`#rrggbb`) — `themeToCssVars()` derives an rgb
+> channel triplet from each one so Tailwind opacity modifiers (`bg-brand/10`, …)
+> work. See [Config & theme system](../architecture/config-and-theme.md).

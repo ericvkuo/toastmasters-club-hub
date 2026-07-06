@@ -22,10 +22,13 @@ export default function PersonPicker({
   const FREE = '__free__'
   const selectValue = personId ?? (personName ? FREE : '')
 
+  const controlCls =
+    'w-full rounded-lg border border-brand-ink/15 bg-brand-surface px-3.5 py-2.5 text-sm text-brand-ink placeholder:text-brand-muted/70 transition focus:border-brand focus:ring-2 focus:ring-brand/25 focus:outline-none'
+
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-1.5">
       <select
-        className="border rounded px-2 py-1 text-sm w-full"
+        className={controlCls}
         value={selectValue}
         onChange={(e) => {
           const v = e.target.value
@@ -44,7 +47,7 @@ export default function PersonPicker({
       </select>
       {selectValue === FREE && (
         <input
-          className="border rounded px-2 py-1 text-sm w-full"
+          className={controlCls}
           value={personName ?? ''}
           onChange={(e) => onChange({ personId: null, personName: e.target.value })}
           placeholder="Type a name (guest/visitor)"

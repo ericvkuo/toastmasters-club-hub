@@ -68,13 +68,21 @@ AgendaData
 
 ## Screen vs. print
 
-- **Screen** is mobile-first: white "sheets", the wide program table scrolls
+- **Screen** is mobile-first: [`Agenda.tsx`](../../src/pages/Agenda.tsx) wraps
+  `<AgendaRenderer>` in a `div.agenda-screen-scale` styled as a "paper" sheet
+  (`shadow-xl ring-1 ring-black/10`) — the class was previously defined only in
+  CSS and is now attached to this wrapper. The wide program table scrolls
   horizontally on phones.
 - **Print** is a deliberate export mode driven by `src/index.css`:
   `@page { size: A4; margin: 11mm }`, `[data-print-hide]` removes nav/buttons,
   `.print-page` forces the page break, `break-inside: avoid` protects rows/cards,
-  and `print-color-adjust: exact` keeps the brand fills. The Agenda page's
-  **Print / Save PDF** button calls `window.print()`.
+  `print-color-adjust: exact` keeps the brand fills, and `html` drops to
+  `font-size: 14.5px` so each rem-sized agenda page fits one A4 sheet (the
+  printable area is narrower than the 820px screen design). The Agenda page
+  wrapper adds `print:bg-white` / `print:py-0`, and the "paper" sheet drops its
+  shadow/ring (`print:shadow-none print:ring-0`). The **Print / Save PDF**
+  button calls `window.print()`; verified in Chrome's print-to-PDF as exactly
+  2 A4 pages matching the reference.
 
 ## Changing the agenda
 

@@ -37,18 +37,23 @@ export default function Join() {
         subtitle={pickLocale(locale, club.ui.joinBlurbEn, club.ui.joinBlurbZh)}
       />
 
-      <div className="grid gap-6 md:grid-cols-2">
-        <div className="bg-white rounded-lg shadow-sm border p-6">
-          <h3 className="font-heading font-bold text-xl text-brand">
+      <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
+        <div className="rounded-xl border border-brand-ink/10 bg-brand-surface shadow-sm p-5 sm:p-6">
+          <h3 className="font-heading text-base font-semibold text-brand-ink">
             {pickLocale(locale, 'Visit Us', '來訪我們')}
           </h3>
           <dl className="mt-4 space-y-4 text-sm">
             {info.map((row) => (
               <div key={row.label}>
-                <dt className="font-semibold text-gray-500">{row.label}</dt>
-                <dd className="mt-0.5">
+                <dt className="text-xs font-semibold uppercase tracking-wide text-brand-muted">
+                  {row.label}
+                </dt>
+                <dd className="mt-0.5 text-brand-ink">
                   {row.label.startsWith('Email') || row.label.startsWith('電子') ? (
-                    <a href={`mailto:${row.value}`} className="text-brand hover:underline">
+                    <a
+                      href={`mailto:${row.value}`}
+                      className="font-medium text-brand underline-offset-4 hover:underline"
+                    >
                       {row.value}
                     </a>
                   ) : (
@@ -60,8 +65,8 @@ export default function Join() {
           </dl>
         </div>
 
-        <div className="bg-white rounded-lg shadow-sm border p-6">
-          <h3 className="font-heading font-bold text-xl text-brand">
+        <div className="rounded-xl border border-brand-ink/10 bg-brand-surface shadow-sm p-5 sm:p-6">
+          <h3 className="font-heading text-base font-semibold text-brand-ink">
             {pickLocale(locale, 'Connect With Us', '與我們聯繫')}
           </h3>
           {linkSocials.length > 0 ? (
@@ -70,21 +75,22 @@ export default function Join() {
                 <li key={s.id}>
                   <a
                     href={s.url ?? '#'}
-                    className="text-brand hover:underline font-medium"
+                    className="inline-flex items-center gap-1 font-medium text-brand underline-offset-4 hover:underline"
                     target="_blank"
                     rel="noreferrer"
                   >
                     {s.label}
+                    <span aria-hidden="true" className="text-brand-muted">↗</span>
                   </a>
                 </li>
               ))}
             </ul>
           ) : (
-            <p className="mt-4 text-sm text-gray-500">
+            <p className="mt-4 text-sm text-brand-muted">
               {pickLocale(locale, 'Social links coming soon.', '社群連結即將推出。')}
             </p>
           )}
-          <p className="mt-6 text-sm text-gray-600">
+          <p className="mt-6 text-sm text-brand-ink/70">
             {pickLocale(locale, club.ui.joinBlurbEn, club.ui.joinBlurbZh)}
           </p>
         </div>

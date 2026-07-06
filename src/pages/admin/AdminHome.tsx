@@ -30,10 +30,18 @@ export default function AdminHome() {
         <Link
           key={c.to}
           to={c.to}
-          className="block bg-white rounded-lg shadow-sm border p-5 hover:border-brand transition-colors"
+          className="group rounded-xl border border-brand-ink/10 bg-brand-surface p-5 shadow-sm transition hover:shadow-md hover:border-brand/30 sm:p-6"
         >
-          <h2 className="font-heading font-bold text-brand">{c.title}</h2>
-          <p className="mt-1 text-sm text-gray-600">{c.body}</p>
+          <div className="flex items-start justify-between gap-3">
+            <h2 className="font-semibold text-brand-ink">{c.title}</h2>
+            <span
+              aria-hidden="true"
+              className="text-brand transition-transform group-hover:translate-x-0.5"
+            >
+              →
+            </span>
+          </div>
+          <p className="mt-1.5 text-sm text-brand-muted">{c.body}</p>
         </Link>
       ))}
     </div>

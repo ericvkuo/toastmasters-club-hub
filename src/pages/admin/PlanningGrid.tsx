@@ -33,40 +33,47 @@ export default function PlanningGrid() {
     return m
   }, [assignmentsState.data])
 
-  if (meetingsState.loading) return <p className="text-gray-500">Loading…</p>
+  if (meetingsState.loading)
+    return <p className="py-12 text-center text-sm text-brand-muted">Loading…</p>
   if (meetings.length === 0)
-    return <p className="text-gray-500">No upcoming meetings. Create one in the Meetings tab.</p>
+    return (
+      <p className="py-12 text-center text-sm text-brand-muted">
+        No upcoming meetings. Create one in the Meetings tab.
+      </p>
+    )
 
   return (
     <div>
-      <p className="text-sm text-gray-600 mb-3">
+      <p className="text-sm text-brand-muted mb-4">
         Fill role-takers across upcoming meetings. Changes save automatically.
         Per-row roles (prepared speakers, individual evaluators) are managed in
         each meeting's agenda builder.
       </p>
-      <div className="overflow-x-auto border rounded-lg">
+      <div className="overflow-x-auto rounded-xl border border-brand-ink/10 bg-brand-surface shadow-sm">
         <table className="min-w-full text-sm">
           <thead>
-            <tr className="bg-brand text-white">
-              <th className="px-3 py-2 text-left sticky left-0 bg-brand z-10">Role</th>
+            <tr className="bg-brand text-white text-xs font-semibold uppercase tracking-wide">
+              <th className="sticky left-0 z-10 bg-brand px-3.5 py-3 text-left">Role</th>
               {meetings.map((m) => (
-                <th key={m.id} className="px-3 py-2 text-left whitespace-nowrap min-w-[180px]">
+                <th key={m.id} className="px-3.5 py-3 text-left whitespace-nowrap min-w-[180px]">
                   #{m.meeting_no}
-                  <div className="font-normal text-white/80">{m.date}</div>
+                  <div className="mt-0.5 font-normal normal-case tracking-normal text-white/80">
+                    {m.date}
+                  </div>
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
             {roles.map((role) => (
-              <tr key={role.key} className="border-t">
-                <th className="px-3 py-2 text-left font-medium sticky left-0 bg-white z-10 whitespace-nowrap">
+              <tr key={role.key} className="group border-t border-brand-ink/5 transition-colors hover:bg-brand/[0.03]">
+                <th className="sticky left-0 z-10 whitespace-nowrap border-r border-brand-ink/10 bg-brand-surface px-3.5 py-3 text-left text-sm font-medium text-brand-ink transition-colors group-hover:bg-brand/[0.03]">
                   {role.labelEn}
                 </th>
                 {meetings.map((m) => {
                   const a = byKey.get(`${m.id}:${role.key}`)
                   return (
-                    <td key={m.id} className="px-2 py-2 align-top">
+                    <td key={m.id} className="px-2.5 py-2.5 align-top">
                       <PersonPicker
                         people={peopleState.data ?? []}
                         personId={a?.person_id ?? null}

@@ -37,19 +37,42 @@ properties:
 
 ```
 config/theme.ts ──► lib/theme.ts#applyTheme() ──► document.documentElement.style
-   (hex values)        (runs once at startup)        --tm-brand: #004165; …
+   (hex values)        (runs once at startup)        --tm-brand: #004165;
+                                                       --tm-brand-rgb: 0 65 101; …
                                                             │
-                          tailwind.config.js maps  bg-brand → var(--tm-brand)
+            tailwind.config.js maps  bg-brand → rgb(var(--tm-brand-rgb) / <alpha-value>)
 ```
 
-1. `theme.ts` defines the palette as named hex values.
-2. `applyTheme()` (called in `main.tsx`) injects them as `--tm-*` variables.
+1. `theme.ts` defines the palette as named hex values. Colors **must** be
+   6-digit hex (`#rrggbb`): `themeToCssVars()` also derives a `--tm-<name>-rgb`
+   channel triplet (e.g. `0 65 101`) from each one via a hex→rgb helper.
+2. `applyTheme()` (called in `main.tsx`) injects both the hex value and its
+   `-rgb` triplet as `--tm-*` variables.
 3. `tailwind.config.js` maps semantic tokens (`brand`, `brand-accent`,
-   `table-head`, …) to those variables.
-4. Components use the tokens: `className="bg-brand text-white"`.
+   `table-head`, …) to `rgb(var(--tm-<name>-rgb) / <alpha-value>)`, so Tailwind
+   opacity modifiers work with theme colors (`bg-brand/10`, `ring-brand-accent/25`, …).
+4. Components use the tokens: `className="bg-brand/10 text-brand"`.
 
 **Result:** to re-skin for another club you edit only `theme.ts`. No component
 changes. No hex literal lives outside `theme.ts`.
+
+A few base styles in [`src/index.css`](../../src/index.css) read the `--tm-*`
+variables directly rather than through a Tailwind token — e.g. the `body`
+background (`var(--tm-surface-muted)`, the app/page background behind cards)
+and the global `:focus-visible` ring (`var(--tm-brand)`).
+
+## Fonts
+
+`fonts.heading` / `fonts.body` name **Inter** first, then system fallbacks
+(`-apple-system`, `Helvetica Neue`, `PingFang TC`, `Microsoft JhengHei`) for
+CJK text, since Inter has no CJK glyphs.
+
+Inter is self-hosted, not loaded from a CDN: `public/fonts/inter-latin.woff2`
+and `inter-latin-ext.woff2` are a variable font (weights 400–800, Latin
+subsets, OFL-licensed), registered via `@font-face` + `unicode-range` in
+[`src/index.css`](../../src/index.css). Latin text renders in Inter; CJK text
+falls through to the system fonts in the same stack. This keeps the app
+usable offline with no third-party font request.
 
 ## The prime directive, enforced
 

@@ -21,8 +21,10 @@ function PersonChip({
     : name
   return (
     <div className="flex items-center gap-3">
-      <Avatar name={display} src={person?.headshot_url ?? null} size={48} />
-      <span className="font-medium">{display}</span>
+      <div className="rounded-full ring-2 ring-brand/10">
+        <Avatar name={display} src={person?.headshot_url ?? null} size={48} />
+      </div>
+      <span className="font-semibold text-brand-ink">{display}</span>
     </div>
   )
 }
@@ -41,12 +43,17 @@ export default function Officers() {
         subtitle={pickLocale(locale, 'The team leading our club this year.', '本年度帶領本會的團隊。')}
       />
 
-      {team.loading && <p className="text-gray-500">Loading…</p>}
+      {team.loading && <p className="text-brand-muted">Loading…</p>}
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {(team.data ?? []).map((o) => (
-          <div key={o.id} className="bg-white rounded-lg shadow-sm border p-5">
-            <h3 className="font-heading font-bold text-brand">{o.role_label}</h3>
+          <div
+            key={o.id}
+            className="rounded-xl border border-brand-ink/10 bg-brand-surface shadow-sm p-5 sm:p-6"
+          >
+            <div className="text-xs font-semibold uppercase tracking-wide text-brand-muted">
+              {o.role_label}
+            </div>
             <div className="mt-3 space-y-3">
               <PersonChip
                 person={o.lead_person_id ? byId.get(o.lead_person_id) : undefined}
@@ -54,10 +61,10 @@ export default function Officers() {
                 locale={locale}
               />
               {o.deputy_name && (
-                <div>
-                  <div className="text-xs uppercase tracking-wide text-gray-400 mb-1">
+                <div className="pt-3 border-t border-brand-ink/10">
+                  <span className="inline-flex items-center rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-semibold text-brand mb-2">
                     {pickLocale(locale, 'Deputy', '副手')}
-                  </div>
+                  </span>
                   <PersonChip
                     person={o.deputy_person_id ? byId.get(o.deputy_person_id) : undefined}
                     name={o.deputy_name ?? ''}

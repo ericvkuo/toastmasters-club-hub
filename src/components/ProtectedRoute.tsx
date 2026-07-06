@@ -23,19 +23,23 @@ export default function ProtectedRoute({
   if (!authEnabled) {
     return (
       <PageContainer>
-        <div className="text-center py-16">
-          <h1 className="font-heading font-bold text-2xl text-brand">Sign-in unavailable</h1>
-          <p className="mt-2 text-gray-600">
+        <div className="mx-auto max-w-md py-16 text-center">
+          <h1 className="font-heading text-xl font-bold tracking-tight text-brand-ink">Sign-in unavailable</h1>
+          <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-800">
             This is a preview build with no backend configured, so member and
             officer areas are disabled. Configure Supabase to enable them.
-          </p>
+          </div>
         </div>
       </PageContainer>
     )
   }
 
   if (loading) {
-    return <PageContainer><p className="text-gray-500 py-12 text-center">Loading…</p></PageContainer>
+    return (
+      <PageContainer>
+        <p className="py-12 text-center text-sm text-brand-muted">Loading…</p>
+      </PageContainer>
+    )
   }
 
   if (RANK[role] < RANK[minRole]) {
@@ -44,11 +48,11 @@ export default function ProtectedRoute({
     }
     return (
       <PageContainer>
-        <div className="text-center py-16">
-          <h1 className="font-heading font-bold text-2xl text-brand">Not authorized</h1>
-          <p className="mt-2 text-gray-600">
+        <div className="mx-auto max-w-md py-16 text-center">
+          <h1 className="font-heading text-xl font-bold tracking-tight text-brand-ink">Not authorized</h1>
+          <div className="mt-4 rounded-lg border border-red-200 bg-red-50 px-3.5 py-2.5 text-sm text-red-700">
             You need {minRole} access to view this page.
-          </p>
+          </div>
         </div>
       </PageContainer>
     )
