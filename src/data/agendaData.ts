@@ -83,6 +83,27 @@ export interface AgendaFeatured {
   description: string
 }
 
+/**
+ * One prepared speech in "The ENGAGING Present" — a speaker (member or free-text
+ * guest) with the speech's purpose, plus its evaluator and the evaluator's
+ * purpose. All display strings, already resolved.
+ */
+export interface AgendaSpeechEntry {
+  slotLabel: string // "Speaker 1"
+  speaker: string // resolved name, or the open-role marker
+  isOpen: boolean
+  project: string // e.g. "EH L3P2: The Future Belongs to Learners" ("" if none)
+  speechPurpose: string
+  evaluator: string // "" if none
+  evaluatorPurpose: string // "" if none
+}
+
+/** The current meeting's prepared speeches, with speech + evaluator purposes. */
+export interface AgendaEngagingPresent {
+  title: string // "The ENGAGING Present"
+  speeches: AgendaSpeechEntry[]
+}
+
 export interface AgendaPreparedSpeech {
   /** e.g. "Speaker1". */
   slotLabel: string
@@ -132,6 +153,9 @@ export interface AgendaData {
 
   // ── Page 2 (back matter) ──
   recap: AgendaRecap | null
+  /** "The ENGAGING Present" — this meeting's prepared speeches + purposes. */
+  engagingPresent: AgendaEngagingPresent | null
+  /** Optional single guest/workshop bio block (separate from the speeches). */
   featured: AgendaFeatured | null
   preparedTitle: string // "The PROMISING Future"
   preparedSpeeches: AgendaPreparedSpeech[]

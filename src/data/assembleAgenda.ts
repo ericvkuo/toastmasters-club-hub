@@ -163,6 +163,25 @@ export function assembleAgenda(input: AssembleInput): AgendaData {
         }
       : null,
 
+    engagingPresent: (() => {
+      const speeches = [...(current.speeches ?? [])].sort((a, b) => a.slot - b.slot)
+      if (speeches.length === 0) return null
+      return {
+        title: 'The ENGAGING Present',
+        speeches: speeches.map((s) => ({
+          slotLabel: `Speaker ${s.slot}`,
+          speaker: s.is_open
+            ? openMarker
+            : personDisplay(loc, peopleById, s.person_id, s.speaker_name),
+          isOpen: s.is_open,
+          project: [s.pathway_text, s.title].filter(Boolean).join(': '),
+          speechPurpose: s.speech_purpose ?? '',
+          evaluator: personDisplay(loc, peopleById, s.evaluator_person_id, s.evaluator_name),
+          evaluatorPurpose: s.evaluator_purpose ?? '',
+        })),
+      }
+    })(),
+
     featured: featured
       ? {
           eyebrow: featuredEyebrow,

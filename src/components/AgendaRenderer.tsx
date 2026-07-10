@@ -182,7 +182,41 @@ function PageTwo({ data }: { data: AgendaData }) {
         </div>
       )}
 
-      {/* Featured block */}
+      {/* The ENGAGING Present — this meeting's prepared speeches + purposes */}
+      {data.engagingPresent && (
+        <div className="mt-4 avoid-break">
+          <div className="italic font-bold text-brand-accent">{data.engagingPresent.title}</div>
+          <div className="mt-1 space-y-2 text-xs">
+            {data.engagingPresent.speeches.map((s, i) => (
+              <div key={i}>
+                <div className="text-sm">
+                  <span className="font-bold">{s.slotLabel}: </span>
+                  <span className={s.isOpen ? 'text-brand-accent font-semibold' : 'font-semibold'}>
+                    {s.speaker}
+                  </span>
+                  {s.project && <span className="text-brand-muted"> · {s.project}</span>}
+                </div>
+                {s.speechPurpose && (
+                  <div className="pl-3 leading-relaxed">
+                    <span className="font-semibold">Purpose: </span>
+                    {s.speechPurpose}
+                  </div>
+                )}
+                {(s.evaluator || s.evaluatorPurpose) && (
+                  <div className="pl-3 leading-relaxed">
+                    <span className="font-semibold">
+                      Evaluator{s.evaluator ? `: ${s.evaluator}` : ''}
+                    </span>
+                    {s.evaluatorPurpose && <span> — {s.evaluatorPurpose}</span>}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Optional featured guest / workshop block */}
       {data.featured && (
         <div className="mt-4 avoid-break">
           <div className="italic font-bold text-brand-accent">{data.featured.eyebrow}</div>

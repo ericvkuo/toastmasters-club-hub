@@ -129,7 +129,35 @@ begin
   join program_rows pr on pr.meeting_id = m_next and pr.sort_order = s.idx
   where s.nxt <> '';
 
-  -- prepared speeches (page 2, "The PROMISING Future" → next meeting, row idx 9)
+  -- prepared speeches — CURRENT meeting ("The ENGAGING Present": speaker,
+  -- speech purpose, evaluator, evaluator purpose). Members linked by name;
+  -- guests kept as free text (person_id null). Attached to rows idx 9-12.
+  insert into speeches (program_row_id, slot, person_id, speaker_name, pathway_text, title, time_range, is_open, speech_purpose, evaluator_name, evaluator_purpose)
+  select pr.id, 1, (select id from people where club_id=v_club and display_name_en='Joe Lin'), 'Joe Lin', 'EH L3P2', 'The Future Belongs to Learners', '5-7', false,
+    'The purpose of this project is to practice writing and delivering a speech that inspires others.',
+    'Sterling Hsiao', 'Evaluate how well the speaker inspires and connects with the audience.'
+  from program_rows pr where pr.meeting_id = m_cur and pr.sort_order = 9;
+
+  insert into speeches (program_row_id, slot, person_id, speaker_name, pathway_text, title, time_range, is_open, speech_purpose, evaluator_name, evaluator_purpose)
+  select pr.id, 2, (select id from people where club_id=v_club and display_name_en='Tony Chen'), 'Tony Chen', 'DL L4P1', 'Build Yourself Before You Build Your Career', '5-7', false,
+    'The purpose of this project is to practice developing a change management plan.',
+    'Andrew Chen', 'Evaluate how clearly the speaker presents a change management approach.'
+  from program_rows pr where pr.meeting_id = m_cur and pr.sort_order = 10;
+
+  -- guest speaker — free text (not a club member)
+  insert into speeches (program_row_id, slot, speaker_name, pathway_text, title, time_range, is_open, speech_purpose, evaluator_name, evaluator_purpose)
+  select pr.id, 3, 'Wilson Huang (KPMG)', 'PM L3P3', 'My Love Story', '5-7', false,
+    'The purpose of this project is for the member to practice writing and delivering a speech that inspires others.',
+    'Trini Ding', 'Evaluate how effectively the speaker inspires the audience.'
+  from program_rows pr where pr.meeting_id = m_cur and pr.sort_order = 11;
+
+  insert into speeches (program_row_id, slot, person_id, speaker_name, pathway_text, title, time_range, is_open, speech_purpose, evaluator_name, evaluator_purpose)
+  select pr.id, 4, (select id from people where club_id=v_club and display_name_en='Emma Liu'), 'Emma Liu', 'PM L1P2', 'The Advanced Pathway', '5-7', false,
+    'The purpose of this project is for the member to learn or view basic methods for writing a speech with defined purpose and to present a well-organized speech on any topic.',
+    'Mike Yang', 'Evaluate the structure and clarity of a well-organized speech.'
+  from program_rows pr where pr.meeting_id = m_cur and pr.sort_order = 12;
+
+  -- prepared speeches — NEXT meeting ("The PROMISING Future" teaser, row idx 9)
   insert into speeches (program_row_id, slot, speaker_name, is_open)
   select pr.id, 1, 'John Wen', false from program_rows pr where pr.meeting_id = m_next and pr.sort_order = 9;
   insert into speeches (program_row_id, slot, speaker_name, is_open)
@@ -137,20 +165,7 @@ begin
   insert into speeches (program_row_id, slot, speaker_name, is_open)
   select pr.id, 3, null, true from program_rows pr where pr.meeting_id = m_next and pr.sort_order = 9;
 
-  -- featured (page 2, "The ENGAGING Present" — this meeting's prepared speakers + purpose)
-  insert into featured_block (meeting_id, title, person_name, credentials, description)
-  values (
-    m_cur,
-    'The ENGAGING Present',
-    null,
-    array[
-      'Speaker 1 · Joe Lin — The purpose of this project is to practice writing and delivering a speech that inspires others.',
-      'Speaker 2 · Tony Chen — The purpose of this project is to practice developing a change management plan.',
-      'Speaker 3 · Wilson Huang — The purpose of this project is for the member to practice writing and delivering a speech that inspires others.',
-      'Speaker 4 · Emma Liu — The purpose of this project is for the member to learn or view basic methods for writing a speech with defined purpose and to present a well-organized speech on any topic.'
-    ],
-    ''
-  );
+  -- (No standalone featured_block for #1552 — the ENGAGING Present speeches cover page 2.)
 
   -- awards / recap (page 2)
   insert into awards (meeting_id, best_speaker, best_evaluator, best_topics_speaker, best_session_master, recap_heading)

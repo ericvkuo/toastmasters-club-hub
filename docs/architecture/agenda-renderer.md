@@ -50,8 +50,13 @@ AgendaData
 │                    currentAssignees, nextAssignees   (already-joined strings)
 ├─ footer          joinCta, joinBlurb, page1Qrs[]
 ├─ recap           heading, best*, attend* labels        (page 2)
-├─ featured        eyebrow, personLine, credentials[], description
+├─ engagingPresent title + speeches[] (slotLabel, speaker, isOpen, project,
+│                    speechPurpose, evaluator, evaluatorPurpose) — this
+│                    meeting's prepared speeches; variable count
+├─ featured        eyebrow, personLine, credentials[], description  (optional
+│                    standalone guest/workshop block; null when unused)
 ├─ preparedTitle / preparedSpeeches[]   slotLabel, speakerText, isOpen
+│                    ("The PROMISING Future" — NEXT meeting teaser)
 ├─ timeControl[]   category, detail
 ├─ officerTeam[]   roleLabel, lead, deputy
 ├─ themeWordmark

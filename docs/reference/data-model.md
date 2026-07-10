@@ -72,7 +72,14 @@ person_id (nullable), person_name (free text), notes, sort_order`.
 Prepared speeches attached to a `prepared_speech` program row. `id,
 program_row_id, slot, person_id (nullable), speaker_name, title,
 pathway_project_id (nullable FK), pathway_text (free text), time_range, is_open`.
-`is_open` drives "Still available!".
+`is_open` drives "Still available!". Speaker may be a roster member
+(`person_id`) or a free-text guest (`speaker_name`, e.g. "Wilson Huang (KPMG)").
+
+Added in `0004_speech_purposes.sql` for the agenda's **"The ENGAGING Present"**
+section: `speech_purpose`, `evaluator_person_id (nullable FK people)`,
+`evaluator_name (free text)`, `evaluator_purpose`. The current meeting's speeches
+drive ENGAGING Present (speaker + purpose + evaluator + evaluator purpose); the
+next meeting's speeches drive the "PROMISING Future" teaser.
 
 ### `pathway_projects` (STUB — future phase)
 Empty table + FK so `speeches` can reference Pathways data later. For now officers

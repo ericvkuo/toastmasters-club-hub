@@ -242,33 +242,63 @@ const program = buildProgram()
 export const seedProgramRows: ProgramRow[] = program.rows
 export const seedAssignments: RoleAssignment[] = program.assignments
 
-// ── Prepared speeches (page 2, "The PROMISING Future" → next meeting) ────────
-// Attached to the next meeting's first prepared_speech row (spine index 9).
-const NEXT_SPEECH_ROW = 'pr_next_9'
+// ── Prepared speeches ────────────────────────────────────────────────────────
+// Current meeting (#1552) → "The ENGAGING Present": each speaker with speech
+// purpose + evaluator + evaluator purpose. Speakers may be roster members
+// (person_id) or free-text guests (e.g. Wilson Huang from KPMG).
+// Next meeting (#1553) → "The PROMISING Future" teaser (speaker slots / open).
+function speech(id: string, rowId: string, slot: number, opts: Partial<Speech>): Speech {
+  return {
+    id,
+    program_row_id: rowId,
+    slot,
+    person_id: opts.person_id ?? null,
+    speaker_name: opts.speaker_name ?? null,
+    title: opts.title ?? null,
+    pathway_project_id: null,
+    pathway_text: opts.pathway_text ?? null,
+    time_range: opts.time_range ?? null,
+    is_open: opts.is_open ?? false,
+    speech_purpose: opts.speech_purpose ?? null,
+    evaluator_person_id: opts.evaluator_person_id ?? null,
+    evaluator_name: opts.evaluator_name ?? null,
+    evaluator_purpose: opts.evaluator_purpose ?? null,
+  }
+}
+
 export const seedSpeeches: Speech[] = [
-  { id: 's1', program_row_id: NEXT_SPEECH_ROW, slot: 1, person_id: null, speaker_name: 'John Wen', title: null, pathway_project_id: null, pathway_text: null, time_range: null, is_open: false },
-  { id: 's2', program_row_id: NEXT_SPEECH_ROW, slot: 2, person_id: null, speaker_name: null, title: null, pathway_project_id: null, pathway_text: null, time_range: null, is_open: true },
-  { id: 's3', program_row_id: NEXT_SPEECH_ROW, slot: 3, person_id: null, speaker_name: null, title: null, pathway_project_id: null, pathway_text: null, time_range: null, is_open: true },
+  // ENGAGING Present — the 4 prepared speeches of the current meeting.
+  speech('cs1', 'pr_cur_9', 1, {
+    person_id: 'p_joe', speaker_name: 'Joe Lin', pathway_text: 'EH L3P2', title: 'The Future Belongs to Learners', time_range: '5-7',
+    speech_purpose: 'The purpose of this project is to practice writing and delivering a speech that inspires others.',
+    evaluator_name: 'Sterling Hsiao', evaluator_purpose: 'Evaluate how well the speaker inspires and connects with the audience.',
+  }),
+  speech('cs2', 'pr_cur_10', 2, {
+    person_id: 'p_tony', speaker_name: 'Tony Chen', pathway_text: 'DL L4P1', title: 'Build Yourself Before You Build Your Career', time_range: '5-7',
+    speech_purpose: 'The purpose of this project is to practice developing a change management plan.',
+    evaluator_name: 'Andrew Chen', evaluator_purpose: 'Evaluate how clearly the speaker presents a change management approach.',
+  }),
+  // Guest speaker — free text (not a club member).
+  speech('cs3', 'pr_cur_11', 3, {
+    speaker_name: 'Wilson Huang (KPMG)', pathway_text: 'PM L3P3', title: 'My Love Story', time_range: '5-7',
+    speech_purpose: 'The purpose of this project is for the member to practice writing and delivering a speech that inspires others.',
+    evaluator_name: 'Trini Ding', evaluator_purpose: 'Evaluate how effectively the speaker inspires the audience.',
+  }),
+  speech('cs4', 'pr_cur_12', 4, {
+    person_id: 'p_emma', speaker_name: 'Emma Liu', pathway_text: 'PM L1P2', title: 'The Advanced Pathway', time_range: '5-7',
+    speech_purpose: 'The purpose of this project is for the member to learn or view basic methods for writing a speech with defined purpose and to present a well-organized speech on any topic.',
+    evaluator_name: 'Mike Yang', evaluator_purpose: 'Evaluate the structure and clarity of a well-organized speech.',
+  }),
+  // PROMISING Future — next meeting teaser (attached to its first speech row).
+  speech('ns1', 'pr_next_9', 1, { speaker_name: 'John Wen', is_open: false }),
+  speech('ns2', 'pr_next_9', 2, { is_open: true }),
+  speech('ns3', 'pr_next_9', 3, { is_open: true }),
 ]
 
-// ── Featured block (page 2, "The ENGAGING Present") ──────────────────────────
-// This meeting's prepared speakers + project purpose. Represented via the
-// featured block's credential list so it renders under the eyebrow.
-export const seedFeatured: FeaturedBlock[] = [
-  {
-    id: 'fb_1552',
-    meeting_id: MEETING_CURRENT,
-    title: 'The ENGAGING Present',
-    person_name: null,
-    credentials: [
-      'Speaker 1 · Joe Lin — The purpose of this project is to practice writing and delivering a speech that inspires others.',
-      'Speaker 2 · Tony Chen — The purpose of this project is to practice developing a change management plan.',
-      'Speaker 3 · Wilson Huang — The purpose of this project is for the member to practice writing and delivering a speech that inspires others.',
-      'Speaker 4 · Emma Liu — The purpose of this project is for the member to learn or view basic methods for writing a speech with defined purpose and to present a well-organized speech on any topic.',
-    ],
-    description: '',
-  },
-]
+// ── Featured block (optional single guest/workshop bio) ──────────────────────
+// Not used for #1552 — the ENGAGING Present speeches cover page 2. Clubs can add
+// a standalone guest-workshop block here when they have one.
+export const seedFeatured: FeaturedBlock[] = []
 
 // ── Awards / recap (page 2) ──────────────────────────────────────────────────
 export const seedAwards: Award[] = [

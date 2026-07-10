@@ -66,6 +66,11 @@ export interface Speech {
   pathway_text: string | null
   time_range: string | null
   is_open: boolean
+  // "The ENGAGING Present" fields (0004): speech purpose + evaluator + purpose.
+  speech_purpose: string | null
+  evaluator_person_id: string | null
+  evaluator_name: string | null
+  evaluator_purpose: string | null
 }
 
 export interface FeaturedBlock {

@@ -22,6 +22,7 @@ Open the SQL editor and run each file's contents, in order:
 1. [`supabase/migrations/0001_schema.sql`](../../supabase/migrations/0001_schema.sql) — tables, enums, signup trigger.
 2. [`supabase/migrations/0002_rls.sql`](../../supabase/migrations/0002_rls.sql) — Row Level Security policies.
 3. [`supabase/migrations/0003_storage.sql`](../../supabase/migrations/0003_storage.sql) — `assets` + `headshots` buckets and policies.
+4. [`supabase/migrations/0004_speech_purposes.sql`](../../supabase/migrations/0004_speech_purposes.sql) — speech purpose + evaluator fields (for "The ENGAGING Present").
 
 (Or use the Supabase CLI and treat these as migrations.)
 

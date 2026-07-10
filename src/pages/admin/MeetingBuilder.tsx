@@ -48,41 +48,78 @@ function Field({ label, className = '', children }: { label: string; className?:
 function SpeechEditor({ rowId, speeches, onChanged }: { rowId: string; speeches: Speech[]; onChanged: () => void }) {
   const rowSpeeches = speeches.filter((s) => s.program_row_id === rowId).sort((a, b) => a.slot - b.slot)
   return (
-    <div className="mt-3 space-y-3 border-l-2 border-brand/15 pl-4">
+    <div className="mt-3 space-y-4 border-l-2 border-brand/15 pl-4">
       {rowSpeeches.map((s) => (
-        <div key={s.id} className="grid gap-3 sm:grid-cols-5 sm:items-center">
-          <input
-            className={inputClass}
-            defaultValue={s.speaker_name ?? ''}
-            placeholder={`Speaker ${s.slot}`}
-            onBlur={(e) => updateSpeech(s.id, { speaker_name: e.target.value, is_open: !e.target.value }).then(onChanged)}
-          />
-          <input
-            className={inputClass}
-            defaultValue={s.title ?? ''}
-            placeholder="Title"
-            onBlur={(e) => updateSpeech(s.id, { title: e.target.value })}
-          />
-          <input
-            className={inputClass}
-            defaultValue={s.pathway_text ?? ''}
-            placeholder="Pathway / project (free text)"
-            onBlur={(e) => updateSpeech(s.id, { pathway_text: e.target.value })}
-          />
-          <input
-            className={inputClass}
-            defaultValue={s.time_range ?? ''}
-            placeholder="Time range"
-            onBlur={(e) => updateSpeech(s.id, { time_range: e.target.value })}
-          />
-          <label className="flex items-center gap-2 text-xs font-medium text-brand-ink">
+        <div key={s.id} className="rounded-lg border border-brand-ink/10 p-3">
+          <div className="grid gap-3 sm:grid-cols-4 sm:items-end">
+            <Field label={`Speaker ${s.slot}`}>
+              <input
+                className={inputClass}
+                defaultValue={s.speaker_name ?? ''}
+                placeholder="Name (member or guest)"
+                onBlur={(e) => updateSpeech(s.id, { speaker_name: e.target.value, is_open: !e.target.value }).then(onChanged)}
+              />
+            </Field>
+            <Field label="Pathway / project">
+              <input
+                className={inputClass}
+                defaultValue={s.pathway_text ?? ''}
+                placeholder="e.g. EH L3P2"
+                onBlur={(e) => updateSpeech(s.id, { pathway_text: e.target.value })}
+              />
+            </Field>
+            <Field label="Speech title">
+              <input
+                className={inputClass}
+                defaultValue={s.title ?? ''}
+                placeholder="Title"
+                onBlur={(e) => updateSpeech(s.id, { title: e.target.value })}
+              />
+            </Field>
+            <Field label="Time range">
+              <input
+                className={inputClass}
+                defaultValue={s.time_range ?? ''}
+                placeholder="e.g. 5-7"
+                onBlur={(e) => updateSpeech(s.id, { time_range: e.target.value })}
+              />
+            </Field>
+          </div>
+          <Field label="Speech purpose" className="mt-3">
+            <textarea
+              className={inputClass}
+              rows={2}
+              defaultValue={s.speech_purpose ?? ''}
+              placeholder="The purpose of this project is…"
+              onBlur={(e) => updateSpeech(s.id, { speech_purpose: e.target.value })}
+            />
+          </Field>
+          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+            <Field label="Evaluator">
+              <input
+                className={inputClass}
+                defaultValue={s.evaluator_name ?? ''}
+                placeholder="Evaluator name"
+                onBlur={(e) => updateSpeech(s.id, { evaluator_name: e.target.value })}
+              />
+            </Field>
+            <Field label="Evaluator purpose">
+              <input
+                className={inputClass}
+                defaultValue={s.evaluator_purpose ?? ''}
+                placeholder="What the evaluation focuses on"
+                onBlur={(e) => updateSpeech(s.id, { evaluator_purpose: e.target.value })}
+              />
+            </Field>
+          </div>
+          <label className="mt-3 flex items-center gap-2 text-xs font-medium text-brand-ink">
             <input
               type="checkbox"
               className={checkboxClass}
               defaultChecked={s.is_open}
               onChange={(e) => updateSpeech(s.id, { is_open: e.target.checked }).then(onChanged)}
             />
-            Open slot
+            Open slot ("Still available!")
           </label>
         </div>
       ))}
