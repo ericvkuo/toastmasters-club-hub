@@ -99,28 +99,28 @@ export const seedPeople: Person[] = [
 ]
 
 // ── Meetings ───────────────────────────────────────────────────────────────
-export const MEETING_CURRENT = 'm_1545'
-export const MEETING_NEXT = 'm_1546'
+export const MEETING_CURRENT = 'm_1552'
+export const MEETING_NEXT = 'm_1553'
 
 export const seedMeetings: Meeting[] = [
   {
     id: MEETING_CURRENT,
     club_id: CLUB_ID,
-    meeting_no: 1545,
-    date: '2026-03-26',
-    theme: 'Think on Your Feet',
+    meeting_no: 1552,
+    date: '2026-07-09',
+    theme: 'Fresh Start',
     question:
-      "What's a moment in your life when you had to think on your feet, and how did it turn out?",
+      'What is one thing you like to achieve in this new Toastmasters year?',
     notes: null,
     status: 'scheduled',
     attend_members: 12,
-    attend_guests: 2,
+    attend_guests: 5,
   },
   {
     id: MEETING_NEXT,
     club_id: CLUB_ID,
-    meeting_no: 1546,
-    date: '2026-04-09',
+    meeting_no: 1553,
+    date: '2026-07-23',
     theme: null,
     question: null,
     notes: null,
@@ -133,8 +133,8 @@ export const seedMeetings: Meeting[] = [
 /**
  * The shared program spine. Each entry produces a program row in BOTH meetings
  * (same time/label/order) plus, where non-empty, a free-text role assignment in
- * the respective meeting. `current` = #1545 assignee, `next` = #1546 assignee —
- * exactly the two side-by-side columns on the PDF.
+ * the respective meeting. `current` = #1552 assignee, `next` = #1553 assignee —
+ * exactly the two side-by-side columns on the agenda.
  */
 interface SpineEntry {
   time: string
@@ -147,27 +147,36 @@ interface SpineEntry {
 }
 
 const SPINE: SpineEntry[] = [
-  { time: '6:45', minutes: '15', rowType: 'opening', label: 'Registration and Reception', highlight: false, current: 'Alice Chin', next: 'Cindy Tsai' },
-  { time: '7:03', minutes: '2', rowType: 'opening', label: 'Calling the meeting to order', highlight: false, current: 'Monica Chiang, SAA', next: 'Monica Chiang, SAA' },
-  { time: '7:05', minutes: '3', rowType: 'opening', label: 'Words of welcome, guests introduction', highlight: false, current: 'Emma Liu, President', next: 'Emma Liu, President' },
-  { time: '7:09', minutes: '3', rowType: 'opening', label: 'Toastmaster of the Evening', highlight: false, current: 'Monica Chiang', next: 'Debby Ho' },
-  { time: '7:13', minutes: '1', rowType: 'opening', label: 'Timer', highlight: false, current: 'Cindy Tsai', next: 'Judy Hsu' },
-  { time: '7:15', minutes: '1', rowType: 'opening', label: 'Ah Counter & Boardwriter', highlight: false, current: 'Sabrina Lin', next: '' },
-  { time: '7:17', minutes: '1', rowType: 'opening', label: 'Vote Counter', highlight: false, current: 'Andrew Chen', next: '' },
-  { time: '7:19', minutes: '1', rowType: 'prepared_speech', label: 'Manual Speech', highlight: true, current: 'Monica Chiang', next: '' },
-  { time: '7:21', minutes: '40', rowType: 'table_topics', label: 'Table Topics Workshop', highlight: false, current: 'Jonathan Jou', next: 'Joe Lin, Andrew Chen' },
-  { time: '8:02', minutes: '15', rowType: 'break', label: 'Birthday Celebration & Group Photo & Intermission', highlight: true, current: 'Club Officers', next: '' },
-  { time: '8:18', minutes: '1', rowType: 'opening', label: 'Toastmaster of the Evening', highlight: false, current: 'Monica Chiang', next: '' },
-  { time: '8:20', minutes: '15', rowType: 'table_topics', label: 'Table Topics Session', highlight: false, current: 'Eric Kuo', next: '' },
-  { time: '8:36', minutes: '10', rowType: 'evaluation', label: 'Evaluation for Table Topics Session', highlight: false, current: 'Jonathan Jou', next: '' },
-  { time: '8:47', minutes: '1', rowType: 'evaluation', label: 'General Evaluation', highlight: true, current: 'Mike Yang', next: 'Patsy Wu' },
-  { time: '8:49', minutes: '1', rowType: 'opening', label: "Timer and Ah Counter's Report", highlight: false, current: 'Cindy Tsai & Sabrina Lin', next: '' },
-  { time: '8:51', minutes: '3-5', rowType: 'quiz', label: 'Quiz Session', highlight: false, current: 'Joe Lin', next: '' },
-  { time: '8:57', minutes: '3-5', rowType: 'evaluation', label: 'General Evaluation', highlight: false, current: 'Mike Yang', next: '' },
-  { time: '9:03', minutes: '1', rowType: 'opening', label: 'Vote for the Best', highlight: false, current: 'Andrew Chen', next: '' },
-  { time: '9:05', minutes: '5', rowType: 'opening', label: 'TME (Feedback from the guests)', highlight: false, current: 'Monica Chiang', next: '' },
-  { time: '9:11', minutes: '3', rowType: 'opening', label: 'Awards, Announcements', highlight: false, current: 'Emma Liu, President', next: '' },
-  { time: '9:15', minutes: '', rowType: 'opening', label: 'Meeting Adjournment', highlight: false, current: 'Emma Liu, President', next: '' },
+  { time: '6:45', minutes: '15', rowType: 'opening', label: 'Registration and Reception', highlight: false, current: 'Judy Hsu', next: '' },
+  { time: '7:03', minutes: '2', rowType: 'opening', label: 'Calling the meeting to order', highlight: false, current: 'Sabrina Lin, SAA', next: 'Sabrina Lin, SAA' },
+  { time: '7:05', minutes: '3', rowType: 'opening', label: 'Words of welcome, guests introduction', highlight: false, current: 'Eric Kuo, President', next: 'Eric Kuo, President' },
+  { time: '7:09', minutes: '3', rowType: 'opening', label: 'Toastmaster of the Evening', highlight: false, current: 'Cindy Tsai', next: '' },
+  { time: '7:13', minutes: '1', rowType: 'opening', label: 'Timer', highlight: false, current: 'Alice Chin', next: '' },
+  { time: '7:15', minutes: '1', rowType: 'opening', label: 'Ah Counter & Boardwriter', highlight: false, current: 'Karida Chen', next: '' },
+  { time: '7:17', minutes: '1', rowType: 'opening', label: 'Vote Counter', highlight: false, current: 'Jude Wei', next: '' },
+  { time: '7:19', minutes: '2', rowType: 'opening', label: 'Word of the Day', highlight: false, current: 'Winnie Lai', next: '' },
+  { time: '7:22', minutes: '1', rowType: 'prepared_speech', label: 'Manual Speech', highlight: true, current: 'Cindy Tsai', next: '' },
+  { time: '7:24', minutes: '5-7', rowType: 'prepared_speech', label: 'EH L3P2: The Future Belongs to Learners', highlight: false, current: 'Joe Lin', next: 'Andrew Chen' },
+  { time: '7:32', minutes: '5-7', rowType: 'prepared_speech', label: 'DL L4P1: Build Yourself Before You Build Your Career', highlight: false, current: 'Tony Chen', next: 'John Wen' },
+  { time: '7:40', minutes: '5-7', rowType: 'prepared_speech', label: 'PM L3P3: My Love Story', highlight: false, current: 'Wilson Huang (KPMG)', next: '' },
+  { time: '7:48', minutes: '5-7', rowType: 'prepared_speech', label: 'PM L1P2: The Advanced Pathway', highlight: false, current: 'Emma Liu', next: '' },
+  { time: '7:56', minutes: '1', rowType: 'opening', label: "1st Timer and Ah Counter's Report", highlight: false, current: 'Alice Chin & Karida Chen', next: '' },
+  { time: '7:58', minutes: '10', rowType: 'break', label: 'Group Photo & Intermission', highlight: true, current: 'Club Officers', next: '' },
+  { time: '8:08', minutes: '1', rowType: 'opening', label: 'Toastmaster of the Evening', highlight: false, current: 'Cindy Tsai', next: '' },
+  { time: '8:10', minutes: '15', rowType: 'table_topics', label: 'Table Topics Session', highlight: false, current: 'Sabrina Lin', next: '' },
+  { time: '8:26', minutes: '1', rowType: 'evaluation', label: 'General Evaluation', highlight: true, current: 'Monica Chiang', next: '' },
+  { time: '8:28', minutes: '2-3', rowType: 'evaluation', label: 'EH L3P2: Inspire your audience', highlight: false, current: 'Sterling Hsiao', next: '' },
+  { time: '8:32', minutes: '2-3', rowType: 'evaluation', label: 'DL L4P1: Manage Changes', highlight: false, current: 'Andrew Chen', next: '' },
+  { time: '8:36', minutes: '2-3', rowType: 'evaluation', label: 'PM L3P3: Inspire your audience', highlight: false, current: 'Trini Ding', next: '' },
+  { time: '8:40', minutes: '2-3', rowType: 'evaluation', label: 'PM L1P2: Writing a speech with purpose', highlight: false, current: 'Mike Yang', next: '' },
+  { time: '8:44', minutes: '1', rowType: 'opening', label: "2nd Timer and Ah Counter's Report", highlight: false, current: 'Alice Chin & Karida Chen', next: '' },
+  { time: '8:46', minutes: '5', rowType: 'quiz', label: 'Quiz Session', highlight: false, current: 'John Wen', next: '' },
+  { time: '8:52', minutes: '3-5', rowType: 'evaluation', label: 'Language Evaluation', highlight: false, current: 'Winnie Lai', next: '' },
+  { time: '8:58', minutes: '3-5', rowType: 'evaluation', label: 'General Evaluation', highlight: false, current: 'Monica Chiang', next: '' },
+  { time: '9:04', minutes: '1', rowType: 'opening', label: 'Vote for the Best', highlight: false, current: 'Eric Kuo', next: '' },
+  { time: '9:06', minutes: '5', rowType: 'opening', label: 'TME (Feedback from the guests)', highlight: false, current: 'Cindy Tsai', next: '' },
+  { time: '9:12', minutes: '3', rowType: 'opening', label: 'Awards, Announcements', highlight: false, current: 'Eric Kuo, President', next: '' },
+  { time: '9:15', minutes: '', rowType: 'opening', label: 'Meeting Adjournment', highlight: false, current: 'Eric Kuo, President', next: '' },
 ]
 
 function buildProgram(): {
@@ -234,43 +243,43 @@ export const seedProgramRows: ProgramRow[] = program.rows
 export const seedAssignments: RoleAssignment[] = program.assignments
 
 // ── Prepared speeches (page 2, "The PROMISING Future" → next meeting) ────────
-// Attached to the next meeting's prepared_speech row (spine index 7).
-const NEXT_SPEECH_ROW = 'pr_next_7'
-// Demo speakers kept as free text (person_id null) so this sample meeting does
-// not depend on specific roster rows.
+// Attached to the next meeting's first prepared_speech row (spine index 9).
+const NEXT_SPEECH_ROW = 'pr_next_9'
 export const seedSpeeches: Speech[] = [
-  { id: 's1', program_row_id: NEXT_SPEECH_ROW, slot: 1, person_id: null, speaker_name: 'Joe Lin', title: null, pathway_project_id: null, pathway_text: null, time_range: null, is_open: false },
-  { id: 's2', program_row_id: NEXT_SPEECH_ROW, slot: 2, person_id: null, speaker_name: 'Andrew Chen', title: null, pathway_project_id: null, pathway_text: null, time_range: null, is_open: false },
+  { id: 's1', program_row_id: NEXT_SPEECH_ROW, slot: 1, person_id: null, speaker_name: 'John Wen', title: null, pathway_project_id: null, pathway_text: null, time_range: null, is_open: false },
+  { id: 's2', program_row_id: NEXT_SPEECH_ROW, slot: 2, person_id: null, speaker_name: null, title: null, pathway_project_id: null, pathway_text: null, time_range: null, is_open: true },
   { id: 's3', program_row_id: NEXT_SPEECH_ROW, slot: 3, person_id: null, speaker_name: null, title: null, pathway_project_id: null, pathway_text: null, time_range: null, is_open: true },
 ]
 
-// ── Featured block (page 2) ──────────────────────────────────────────────────
+// ── Featured block (page 2, "The ENGAGING Present") ──────────────────────────
+// This meeting's prepared speakers + project purpose. Represented via the
+// featured block's credential list so it renders under the eyebrow.
 export const seedFeatured: FeaturedBlock[] = [
   {
-    id: 'fb_1545',
+    id: 'fb_1552',
     meeting_id: MEETING_CURRENT,
-    title: 'The ENGAGING Present|Speaker Jonathan Jou',
-    person_name: 'Jonathan Jou',
+    title: 'The ENGAGING Present',
+    person_name: null,
     credentials: [
-      '2024-2026 Prestige Toastmasters President',
-      '2024-2025 District 67 International Speech Contest 2nd place',
-      '2021-2022 Area Director M2',
+      'Speaker 1 · Joe Lin — The purpose of this project is to practice writing and delivering a speech that inspires others.',
+      'Speaker 2 · Tony Chen — The purpose of this project is to practice developing a change management plan.',
+      'Speaker 3 · Wilson Huang — The purpose of this project is for the member to practice writing and delivering a speech that inspires others.',
+      'Speaker 4 · Emma Liu — The purpose of this project is for the member to learn or view basic methods for writing a speech with defined purpose and to present a well-organized speech on any topic.',
     ],
-    description:
-      'Event features\nJonathan will give immediate feedback and suggestions to all the Table topics speakers at the end of the Table Topic Session. Don’t miss this golden opportunity to sharpen your table topics skills! Bring your friends here to learn in a supportive atmosphere!',
+    description: '',
   },
 ]
 
 // ── Awards / recap (page 2) ──────────────────────────────────────────────────
 export const seedAwards: Award[] = [
   {
-    id: 'aw_1545',
+    id: 'aw_1552',
     meeting_id: MEETING_CURRENT,
-    best_speaker: 'Kirs Jou (GTD)',
-    best_evaluator: 'Emma Liu',
-    best_topics_speaker: 'All',
-    best_session_master: 'Cindy Tsai',
-    recap_heading: "The It's a Marathon, Not a Sprint Before, 2026/3/12",
+    best_speaker: 'All',
+    best_evaluator: 'All',
+    best_topics_speaker: 'Emma Liu',
+    best_session_master: 'Allison Huang',
+    recap_heading: 'The Milestones & Memories Before, 2026/6/25',
   },
 ]
 
@@ -303,7 +312,7 @@ export const seedOfficerTeam: OfficerTeamRow[] = [
   officer('ot_1', 'president', 'President', 'p_eric', 'Eric Kuo', null, '', 1),
   officer('ot_2', 'vpe', 'Vice President Education', 'p_emma', 'Emma Liu', 'p_judy', 'Judy Hsu', 2),
   officer('ot_3', 'vpm', 'Vice President Membership', 'p_winnie', 'Winnie Lai', 'p_sabrinake', 'Sabrina Ke', 3),
-  officer('ot_4', 'vpr', 'Vice President Public Relations', 'p_cindy', 'Cindy Tsai', null, '', 4),
+  officer('ot_4', 'vpr', 'Vice President Relations', 'p_cindy', 'Cindy Tsai', null, '', 4),
   officer('ot_5', 'secretary', 'Secretary', 'p_john', 'John Wen', null, '', 5),
   officer('ot_6', 'treasurer', 'Treasurer', 'p_tony', 'Tony Chen', null, '', 6),
   officer('ot_7', 'saa', 'Sergeant at Arms', 'p_sabrinalin', 'Sabrina Lin', 'p_joe', 'Joe Lin', 7),
@@ -338,5 +347,6 @@ export const seedSocials: LinkSocial[] = [
 
 // ── Upcoming events (page 2 + Landing) ───────────────────────────────────────
 export const seedUpcoming: UpcomingEvent[] = [
-  { id: 'ue_1', club_id: CLUB_ID, date: '2026-04-25', label: '2026/04/25-26 Annual Conference' },
+  { id: 'ue_1', club_id: CLUB_ID, date: '2027-05-15', label: '2027/05/15-16 Annual Conference' },
+  { id: 'ue_2', club_id: CLUB_ID, date: '2027-08-02', label: '2027/08/02 1st Club Officer Training' },
 ]

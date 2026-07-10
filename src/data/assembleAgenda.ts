@@ -196,7 +196,7 @@ export function assembleAgenda(input: AssembleInput): AgendaData {
         }
       }),
 
-    officerTeamTitle: 'Officer Team 2025 - 2026',
+    officerTeamTitle: 'Officer Team 2026 - 2027',
     officerTeam: input.officerTeam
       .slice()
       .sort((a, b) => a.sort_order - b.sort_order)

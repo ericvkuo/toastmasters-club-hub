@@ -58,7 +58,7 @@ data/auth. See [the contract](./agenda-renderer.md).
 `lib/supabase.ts` exports `isSeedMode`. It is `true` when the Supabase env vars
 are missing (or `VITE_USE_SEED_DATA=true`). In seed mode:
 
-- Reads come from `data/seed.ts` (a faithful fixture of meeting #1545/#1546).
+- Reads come from `data/seed.ts` (a faithful fixture of meeting #1552/#1553).
 - Auth is disabled; member/officer routes show a "sign-in unavailable" notice.
 
 This lets anyone preview the full UI with `npm run dev` and no backend. See

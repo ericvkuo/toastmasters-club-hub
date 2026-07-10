@@ -62,15 +62,15 @@ begin
     (v_club, 'Yun-Ling Wang', 28, date '2018-06-01')
   on conflict do nothing;
 
-  -- ── meetings ──
+  -- ── meetings (1552 = first meeting of the 2026-2027 term; 1553 = next) ──
   insert into meetings (club_id, meeting_no, date, theme, question, status, attend_members, attend_guests)
-  values (v_club, 1545, date '2026-03-26', 'Think on Your Feet',
-          'What''s a moment in your life when you had to think on your feet, and how did it turn out?',
-          'scheduled', 12, 2)
+  values (v_club, 1552, date '2026-07-09', 'Fresh Start',
+          'What is one thing you like to achieve in this new Toastmasters year?',
+          'scheduled', 12, 5)
   returning id into m_cur;
 
   insert into meetings (club_id, meeting_no, date, theme, question, status)
-  values (v_club, 1546, date '2026-04-09', null, null, 'scheduled')
+  values (v_club, 1553, date '2026-07-23', null, null, 'scheduled')
   returning id into m_next;
 
   -- ── program spine (shared by both meetings; cur/nxt = side-by-side columns) ──
@@ -79,27 +79,36 @@ begin
   ) on commit drop;
 
   insert into _spine values
-    (0,'6:45','15','opening','Registration and Reception',false,'Alice Chin','Cindy Tsai'),
-    (1,'7:03','2','opening','Calling the meeting to order',false,'Monica Chiang, SAA','Monica Chiang, SAA'),
-    (2,'7:05','3','opening','Words of welcome, guests introduction',false,'Emma Liu, President','Emma Liu, President'),
-    (3,'7:09','3','opening','Toastmaster of the Evening',false,'Monica Chiang','Debby Ho'),
-    (4,'7:13','1','opening','Timer',false,'Cindy Tsai','Judy Hsu'),
-    (5,'7:15','1','opening','Ah Counter & Boardwriter',false,'Sabrina Lin',''),
-    (6,'7:17','1','opening','Vote Counter',false,'Andrew Chen',''),
-    (7,'7:19','1','prepared_speech','Manual Speech',true,'Monica Chiang',''),
-    (8,'7:21','40','table_topics','Table Topics Workshop',false,'Jonathan Jou','Joe Lin, Andrew Chen'),
-    (9,'8:02','15','break','Birthday Celebration & Group Photo & Intermission',true,'Club Officers',''),
-    (10,'8:18','1','opening','Toastmaster of the Evening',false,'Monica Chiang',''),
-    (11,'8:20','15','table_topics','Table Topics Session',false,'Eric Kuo',''),
-    (12,'8:36','10','evaluation','Evaluation for Table Topics Session',false,'Jonathan Jou',''),
-    (13,'8:47','1','evaluation','General Evaluation',true,'Mike Yang','Patsy Wu'),
-    (14,'8:49','1','opening','Timer and Ah Counter''s Report',false,'Cindy Tsai & Sabrina Lin',''),
-    (15,'8:51','3-5','quiz','Quiz Session',false,'Joe Lin',''),
-    (16,'8:57','3-5','evaluation','General Evaluation',false,'Mike Yang',''),
-    (17,'9:03','1','opening','Vote for the Best',false,'Andrew Chen',''),
-    (18,'9:05','5','opening','TME (Feedback from the guests)',false,'Monica Chiang',''),
-    (19,'9:11','3','opening','Awards, Announcements',false,'Emma Liu, President',''),
-    (20,'9:15','','opening','Meeting Adjournment',false,'Emma Liu, President','');
+    (0,'6:45','15','opening','Registration and Reception',false,'Judy Hsu',''),
+    (1,'7:03','2','opening','Calling the meeting to order',false,'Sabrina Lin, SAA','Sabrina Lin, SAA'),
+    (2,'7:05','3','opening','Words of welcome, guests introduction',false,'Eric Kuo, President','Eric Kuo, President'),
+    (3,'7:09','3','opening','Toastmaster of the Evening',false,'Cindy Tsai',''),
+    (4,'7:13','1','opening','Timer',false,'Alice Chin',''),
+    (5,'7:15','1','opening','Ah Counter & Boardwriter',false,'Karida Chen',''),
+    (6,'7:17','1','opening','Vote Counter',false,'Jude Wei',''),
+    (7,'7:19','2','opening','Word of the Day',false,'Winnie Lai',''),
+    (8,'7:22','1','prepared_speech','Manual Speech',true,'Cindy Tsai',''),
+    (9,'7:24','5-7','prepared_speech','EH L3P2: The Future Belongs to Learners',false,'Joe Lin','Andrew Chen'),
+    (10,'7:32','5-7','prepared_speech','DL L4P1: Build Yourself Before You Build Your Career',false,'Tony Chen','John Wen'),
+    (11,'7:40','5-7','prepared_speech','PM L3P3: My Love Story',false,'Wilson Huang (KPMG)',''),
+    (12,'7:48','5-7','prepared_speech','PM L1P2: The Advanced Pathway',false,'Emma Liu',''),
+    (13,'7:56','1','opening','1st Timer and Ah Counter''s Report',false,'Alice Chin & Karida Chen',''),
+    (14,'7:58','10','break','Group Photo & Intermission',true,'Club Officers',''),
+    (15,'8:08','1','opening','Toastmaster of the Evening',false,'Cindy Tsai',''),
+    (16,'8:10','15','table_topics','Table Topics Session',false,'Sabrina Lin',''),
+    (17,'8:26','1','evaluation','General Evaluation',true,'Monica Chiang',''),
+    (18,'8:28','2-3','evaluation','EH L3P2: Inspire your audience',false,'Sterling Hsiao',''),
+    (19,'8:32','2-3','evaluation','DL L4P1: Manage Changes',false,'Andrew Chen',''),
+    (20,'8:36','2-3','evaluation','PM L3P3: Inspire your audience',false,'Trini Ding',''),
+    (21,'8:40','2-3','evaluation','PM L1P2: Writing a speech with purpose',false,'Mike Yang',''),
+    (22,'8:44','1','opening','2nd Timer and Ah Counter''s Report',false,'Alice Chin & Karida Chen',''),
+    (23,'8:46','5','quiz','Quiz Session',false,'John Wen',''),
+    (24,'8:52','3-5','evaluation','Language Evaluation',false,'Winnie Lai',''),
+    (25,'8:58','3-5','evaluation','General Evaluation',false,'Monica Chiang',''),
+    (26,'9:04','1','opening','Vote for the Best',false,'Eric Kuo',''),
+    (27,'9:06','5','opening','TME (Feedback from the guests)',false,'Cindy Tsai',''),
+    (28,'9:12','3','opening','Awards, Announcements',false,'Eric Kuo, President',''),
+    (29,'9:15','','opening','Meeting Adjournment',false,'Eric Kuo, President','');
 
   -- program rows for both meetings
   insert into program_rows (meeting_id, sort_order, time, minutes, row_type, program_label, highlight)
@@ -107,7 +116,7 @@ begin
   insert into program_rows (meeting_id, sort_order, time, minutes, row_type, program_label, highlight)
   select m_next, idx, t, mins, rtype, label, hl from _spine;
 
-  -- assignments (free text, matching the PDF)
+  -- assignments (free text, matching the agenda)
   insert into role_assignments (club_id, meeting_id, program_row_id, role_key, person_name)
   select v_club, m_cur, pr.id, 'rowAssignee', s.cur
   from _spine s
@@ -120,31 +129,33 @@ begin
   join program_rows pr on pr.meeting_id = m_next and pr.sort_order = s.idx
   where s.nxt <> '';
 
-  -- prepared speeches (page 2, "The PROMISING Future" → next meeting, row idx 7)
+  -- prepared speeches (page 2, "The PROMISING Future" → next meeting, row idx 9)
   insert into speeches (program_row_id, slot, speaker_name, is_open)
-  select pr.id, 1, 'Joe Lin', false from program_rows pr where pr.meeting_id = m_next and pr.sort_order = 7;
+  select pr.id, 1, 'John Wen', false from program_rows pr where pr.meeting_id = m_next and pr.sort_order = 9;
   insert into speeches (program_row_id, slot, speaker_name, is_open)
-  select pr.id, 2, 'Andrew Chen', false from program_rows pr where pr.meeting_id = m_next and pr.sort_order = 7;
+  select pr.id, 2, null, true from program_rows pr where pr.meeting_id = m_next and pr.sort_order = 9;
   insert into speeches (program_row_id, slot, speaker_name, is_open)
-  select pr.id, 3, null, true from program_rows pr where pr.meeting_id = m_next and pr.sort_order = 7;
+  select pr.id, 3, null, true from program_rows pr where pr.meeting_id = m_next and pr.sort_order = 9;
 
-  -- featured + awards (page 2, on current meeting)
+  -- featured (page 2, "The ENGAGING Present" — this meeting's prepared speakers + purpose)
   insert into featured_block (meeting_id, title, person_name, credentials, description)
   values (
     m_cur,
-    'The ENGAGING Present|Speaker Jonathan Jou',
-    'Jonathan Jou',
+    'The ENGAGING Present',
+    null,
     array[
-      '2024-2026 Prestige Toastmasters President',
-      '2024-2025 District 67 International Speech Contest 2nd place',
-      '2021-2022 Area Director M2'
+      'Speaker 1 · Joe Lin — The purpose of this project is to practice writing and delivering a speech that inspires others.',
+      'Speaker 2 · Tony Chen — The purpose of this project is to practice developing a change management plan.',
+      'Speaker 3 · Wilson Huang — The purpose of this project is for the member to practice writing and delivering a speech that inspires others.',
+      'Speaker 4 · Emma Liu — The purpose of this project is for the member to learn or view basic methods for writing a speech with defined purpose and to present a well-organized speech on any topic.'
     ],
-    E'Event features\nJonathan will give immediate feedback and suggestions to all the Table topics speakers at the end of the Table Topic Session. Don''t miss this golden opportunity to sharpen your table topics skills! Bring your friends here to learn in a supportive atmosphere!'
+    ''
   );
 
+  -- awards / recap (page 2)
   insert into awards (meeting_id, best_speaker, best_evaluator, best_topics_speaker, best_session_master, recap_heading)
-  values (m_cur, 'Kirs Jou (GTD)', 'Emma Liu', 'All', 'Cindy Tsai',
-          'The It''s a Marathon, Not a Sprint Before, 2026/3/12');
+  values (m_cur, 'All', 'All', 'Emma Liu', 'Allison Huang',
+          'The Milestones & Memories Before, 2026/6/25');
 
   -- officer team 2026 (from CSV "Current Position"; linked to roster people by name)
   insert into officer_team (club_id, role_label, role_key, lead_person_id, lead_name, deputy_person_id, deputy_name, sort_order)
@@ -152,7 +163,7 @@ begin
     (v_club,'President','president', (select id from people where club_id=v_club and display_name_en='Eric Kuo'),'Eric Kuo', null,'',1),
     (v_club,'Vice President Education','vpe',(select id from people where club_id=v_club and display_name_en='Emma Liu'),'Emma Liu',(select id from people where club_id=v_club and display_name_en='Judy Hsu'),'Judy Hsu',2),
     (v_club,'Vice President Membership','vpm',(select id from people where club_id=v_club and display_name_en='Winnie Lai'),'Winnie Lai',(select id from people where club_id=v_club and display_name_en='Sabrina Ke'),'Sabrina Ke',3),
-    (v_club,'Vice President Public Relations','vpr',(select id from people where club_id=v_club and display_name_en='Cindy Tsai'),'Cindy Tsai', null,'',4),
+    (v_club,'Vice President Relations','vpr',(select id from people where club_id=v_club and display_name_en='Cindy Tsai'),'Cindy Tsai', null,'',4),
     (v_club,'Secretary','secretary',(select id from people where club_id=v_club and display_name_en='John Wen'),'John Wen', null,'',5),
     (v_club,'Treasurer','treasurer',(select id from people where club_id=v_club and display_name_en='Tony Chen'),'Tony Chen', null,'',6),
     (v_club,'Sergeant at Arms','saa',(select id from people where club_id=v_club and display_name_en='Sabrina Lin'),'Sabrina Lin',(select id from people where club_id=v_club and display_name_en='Joe Lin'),'Joe Lin',7);
@@ -175,5 +186,6 @@ begin
 
   -- upcoming events
   insert into upcoming_events (club_id, date, label) values
-    (v_club, date '2026-04-25', '2026/04/25-26 Annual Conference');
+    (v_club, date '2027-05-15', '2027/05/15-16 Annual Conference'),
+    (v_club, date '2027-08-02', '2027/08/02 1st Club Officer Training');
 end $$;

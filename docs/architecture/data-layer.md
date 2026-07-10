@@ -64,7 +64,7 @@ business logic lives, deliberately kept out of the renderer:
   (the side-by-side columns);
 - applies the open-role marker (`config.openRoleMarker`) to empty speech slots;
 - resolves EN/ZH via `pickLocale`;
-- formats labels ("Meeting No. 1545", "Attend Members: 12", time-control detail
+- formats labels ("Meeting No. 1552", "Attend Members: 12", time-control detail
   strings, etc.).
 
 Because it is pure, it is trivially testable and the renderer stays dumb. See
@@ -87,8 +87,9 @@ RLS is the real guard; `admin.ts` is just the typed client. See
 
 ## Seed fixtures: `seed.ts`
 
-A faithful in-memory copy of the reference PDF's meeting #1545 (current) and
-#1546 (next), plus roster, officer team, time control, socials, and upcoming
+A faithful in-memory copy of the club's meeting #1552 (current) plus the
+following meeting #1553 (next), plus roster, officer team, time control,
+socials, and upcoming
 events. It mirrors `supabase/seed/seed.sql` so preview and real deployments show
 the same thing.
 
