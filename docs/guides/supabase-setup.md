@@ -4,15 +4,16 @@ Create the backend, apply the schema, seed data, enable auth, and promote the
 first officer. These steps use the Supabase dashboard and cannot be automated
 from this repo.
 
-> **Security:** the app only ever uses the **anon/public** key. **Never** put the
-> `service_role` key in the app, `.env`, or any committed file.
+> **Security:** the app only ever uses the browser-safe **publishable** key
+> (`sb_publishable_...`). **Never** put the **secret** key (`sb_secret_...`) in the
+> app, `.env`, or any committed file — it is server-only.
 
 ## 1. Create a project
 
 1. Sign in at <https://supabase.com> and create a project.
-2. Project Settings → API. Copy:
+2. Project Settings → API keys. Copy:
    - **Project URL** → `VITE_SUPABASE_URL`
-   - **anon public** key → `VITE_SUPABASE_ANON_KEY`
+   - **Publishable key** (`sb_publishable_...`) → `VITE_SUPABASE_PUBLISHABLE_KEY`
 
 ## 2. Apply migrations (in order)
 

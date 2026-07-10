@@ -2,7 +2,8 @@
 
 interface ImportMetaEnv {
   readonly VITE_SUPABASE_URL?: string
-  readonly VITE_SUPABASE_ANON_KEY?: string
+  /** New-format publishable key (sb_publishable_...), browser-safe. */
+  readonly VITE_SUPABASE_PUBLISHABLE_KEY?: string
   readonly VITE_USE_SEED_DATA?: string
 }
 

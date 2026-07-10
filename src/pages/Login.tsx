@@ -26,7 +26,7 @@ export default function Login() {
           <h1 className="font-heading font-bold text-2xl text-brand">Sign-in unavailable</h1>
           <p className="mt-2 text-brand-muted">
             This preview build has no backend configured. Configure Supabase
-            (VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY) to enable sign-in.
+            (VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY) to enable sign-in.
           </p>
         </div>
       </PageContainer>

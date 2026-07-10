@@ -20,8 +20,8 @@ mirror the SQL schema.
 `src/lib/supabase.ts` computes one flag:
 
 ```ts
-export const isSeedMode = forceSeed || !url || !anonKey
-export const supabase = isSeedMode ? null : createClient(url, anonKey, …)
+export const isSeedMode = forceSeed || !url || !publishableKey
+export const supabase = isSeedMode ? null : createClient(url, publishableKey, …)
 ```
 
 - **No env keys (or `VITE_USE_SEED_DATA=true`)** → `isSeedMode = true`,

@@ -50,7 +50,7 @@ Put your logo image in `public/assets/` and point `identity.logoPath` at it
 Create the backend, apply the schema, and seed your data. Full steps:
 [Supabase setup](./supabase-setup.md). In short:
 
-1. Create a Supabase project; copy the URL + anon key.
+1. Create a Supabase project; copy the URL + publishable key (`sb_publishable_...`).
 2. Run `supabase/migrations/0001_schema.sql`, `0002_rls.sql`, `0003_storage.sql`.
 3. Adapt and run a seed (start from `supabase/seed/seed.sql`, change `clubId` and
    data to your club).
@@ -61,7 +61,7 @@ Copy `.env.example` → `.env`:
 
 ```
 VITE_SUPABASE_URL=https://<project-ref>.supabase.co
-VITE_SUPABASE_ANON_KEY=<anon public key>
+VITE_SUPABASE_PUBLISHABLE_KEY=<sb_publishable_... key>
 ```
 
 Run `npm run dev` again — the app now talks to your database.

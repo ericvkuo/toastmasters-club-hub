@@ -26,10 +26,10 @@ Settings → Environment variables. Add for **Production** (and **Preview**):
 
 ```
 VITE_SUPABASE_URL      = https://<project-ref>.supabase.co
-VITE_SUPABASE_ANON_KEY = <anon public key>
+VITE_SUPABASE_PUBLISHABLE_KEY = <sb_publishable_... key>
 ```
 
-> Only the anon key. Never the `service_role` key.
+> Only the publishable key (`sb_publishable_...`). Never the secret key (`sb_secret_...`).
 
 If you omit these, the deployed site runs in seed-preview mode (sample data, no
 auth) — useful for a first smoke test.
