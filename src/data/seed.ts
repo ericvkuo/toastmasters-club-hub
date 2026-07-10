@@ -44,48 +44,58 @@ export const seedClub: Club = {
 }
 
 // ── People roster ──────────────────────────────────────────────────────────
-// headshot_url is null for everyone (no photos in the reference); the UI shows
-// initials placeholders. bio shown on the Members page.
+// Source of truth: Club-Membership20260710.csv (28 paid members). Chinese names
+// are not tracked yet (display_name_zh = null). headshot_url is null for
+// everyone; the UI shows initials placeholders. joined_date = "Member of Club
+// Since". Listed alphabetically by display name.
 function person(
   id: string,
   en: string,
-  zh: string | null,
   sort: number,
-  bio: string | null = null,
+  joinedDate: string | null,
 ): Person {
   return {
     id,
     club_id: CLUB_ID,
     display_name_en: en,
-    display_name_zh: zh,
+    display_name_zh: null,
     headshot_url: null,
-    bio,
-    joined_date: null,
+    bio: null,
+    joined_date: joinedDate,
     is_active: true,
     sort_order: sort,
   }
 }
 
 export const seedPeople: Person[] = [
-  person('p_emma', 'Emma Liu', '劉', 1, 'Club President 2025–2026.'),
-  person('p_eric', 'Eric Kuo', '郭', 2, 'VP Education.'),
-  person('p_winnie', 'Winnie Lai', '賴', 3),
-  person('p_joe', 'Joe Lin', '林', 4, 'VP Membership.'),
-  person('p_tony', 'Tony Chen', '陳', 5),
-  person('p_trini', 'Trini Ding', '丁', 6),
-  person('p_alice', 'Alice Chin', '金', 7),
-  person('p_cindy', 'Cindy Tsai', '蔡', 8),
-  person('p_yunling', 'Yun-ling Wang', '王韻伶', 9),
-  person('p_alex', 'Alex Wang', '王', 10),
-  person('p_monica', 'Monica Chiang', '江', 11),
-  person('p_john', 'John Wen', '溫', 12),
-  person('p_andrew', 'Andrew Chen', '陳', 13),
-  person('p_sabrina', 'Sabrina Lin', '林', 14),
-  person('p_mike', 'Mike Yang', '楊', 15),
-  person('p_debby', 'Debby Ho', '何', 16),
-  person('p_judy', 'Judy Hsu', '許', 17),
-  person('p_patsy', 'Patsy Wu', '吳', 18),
-  person('p_jonathan', 'Jonathan Jou', '周', 19),
+  person('p_alex', 'Alex Wang', 1, '2025-04-01'),
+  person('p_alice', 'Alice Chin', 2, '2025-03-01'),
+  person('p_cindy', 'Cindy Tsai', 3, '2025-04-01'),
+  person('p_debby', 'Debby Ho', 4, '2014-10-01'),
+  person('p_emma', 'Emma Liu', 5, '2017-04-01'),
+  person('p_eric', 'Eric Kuo', 6, '2024-05-01'),
+  person('p_gary', 'Gary Tseng', 7, '2025-06-01'),
+  person('p_james', 'James Lee', 8, '2022-05-01'),
+  person('p_jerry', 'Jerry Hsu', 9, '2015-07-01'),
+  person('p_joe', 'Joe Lin', 10, '2023-12-01'),
+  person('p_john', 'John Wen', 11, '2004-10-01'),
+  person('p_jude', 'Jude Wei', 12, '2021-10-01'),
+  person('p_judy', 'Judy Hsu', 13, '2026-02-01'),
+  person('p_karida', 'Karida Chen', 14, '2026-06-01'),
+  person('p_kevin', 'Kevin Chen', 15, '2023-09-01'),
+  person('p_maria', 'Maria Chen', 16, '2014-06-01'),
+  person('p_mike', 'Mike Yang', 17, '1994-08-01'),
+  person('p_monica', 'Monica Chiang', 18, '1999-04-01'),
+  person('p_patsy', 'Patsy Wu', 19, '2021-06-01'),
+  person('p_pohsin', 'Po-Hsin Huang', 20, '2025-02-01'),
+  person('p_sabrinake', 'Sabrina Ke', 21, '2025-06-01'),
+  person('p_sabrinalin', 'Sabrina Lin', 22, '2025-10-01'),
+  person('p_sterling', 'Sterling Hsiao', 23, '2005-10-01'),
+  person('p_tony', 'Tony Chen', 24, '2021-05-01'),
+  person('p_trini', 'Trini Hai Hwa Ding', 25, '1995-08-01'),
+  person('p_winnie', 'Winnie Lai', 26, '2025-08-01'),
+  person('p_yuri', 'Yuri Chen', 27, '2023-07-01'),
+  person('p_yunling', 'Yun-Ling Wang', 28, '2018-06-01'),
 ]
 
 // ── Meetings ───────────────────────────────────────────────────────────────
@@ -226,9 +236,11 @@ export const seedAssignments: RoleAssignment[] = program.assignments
 // ── Prepared speeches (page 2, "The PROMISING Future" → next meeting) ────────
 // Attached to the next meeting's prepared_speech row (spine index 7).
 const NEXT_SPEECH_ROW = 'pr_next_7'
+// Demo speakers kept as free text (person_id null) so this sample meeting does
+// not depend on specific roster rows.
 export const seedSpeeches: Speech[] = [
-  { id: 's1', program_row_id: NEXT_SPEECH_ROW, slot: 1, person_id: 'p_joe', speaker_name: 'Joe Lin', title: null, pathway_project_id: null, pathway_text: null, time_range: null, is_open: false },
-  { id: 's2', program_row_id: NEXT_SPEECH_ROW, slot: 2, person_id: 'p_andrew', speaker_name: 'Andrew Chen', title: null, pathway_project_id: null, pathway_text: null, time_range: null, is_open: false },
+  { id: 's1', program_row_id: NEXT_SPEECH_ROW, slot: 1, person_id: null, speaker_name: 'Joe Lin', title: null, pathway_project_id: null, pathway_text: null, time_range: null, is_open: false },
+  { id: 's2', program_row_id: NEXT_SPEECH_ROW, slot: 2, person_id: null, speaker_name: 'Andrew Chen', title: null, pathway_project_id: null, pathway_text: null, time_range: null, is_open: false },
   { id: 's3', program_row_id: NEXT_SPEECH_ROW, slot: 3, person_id: null, speaker_name: null, title: null, pathway_project_id: null, pathway_text: null, time_range: null, is_open: true },
 ]
 
@@ -286,14 +298,15 @@ function officer(
   }
 }
 
+// Officer team 2026 (from Club-Membership20260710.csv "Current Position").
 export const seedOfficerTeam: OfficerTeamRow[] = [
-  officer('ot_1', 'president', 'President', 'p_emma', 'Emma Liu', null, '', 1),
-  officer('ot_2', 'vpe', 'Vice President Education', 'p_eric', 'Eric Kuo', 'p_winnie', 'Winnie Lai', 2),
-  officer('ot_3', 'vpm', 'Vice President Membership', 'p_joe', 'Joe Lin', null, '', 3),
-  officer('ot_4', 'vpr', 'Vice President Relations', 'p_tony', 'Tony Chen', 'p_trini', 'Trini Ding', 4),
-  officer('ot_5', 'secretary', 'Secretary', 'p_alice', 'Alice Chin', 'p_cindy', 'Cindy Tsai', 5),
-  officer('ot_6', 'treasurer', 'Treasurer', 'p_yunling', 'Yun-ling Wang', 'p_alex', 'Alex Wang', 6),
-  officer('ot_7', 'saa', 'Seg-at-Arms', 'p_monica', 'Monica Chiang', 'p_john', 'John Wen', 7),
+  officer('ot_1', 'president', 'President', 'p_eric', 'Eric Kuo', null, '', 1),
+  officer('ot_2', 'vpe', 'Vice President Education', 'p_emma', 'Emma Liu', 'p_judy', 'Judy Hsu', 2),
+  officer('ot_3', 'vpm', 'Vice President Membership', 'p_winnie', 'Winnie Lai', 'p_sabrinake', 'Sabrina Ke', 3),
+  officer('ot_4', 'vpr', 'Vice President Public Relations', 'p_cindy', 'Cindy Tsai', null, '', 4),
+  officer('ot_5', 'secretary', 'Secretary', 'p_john', 'John Wen', null, '', 5),
+  officer('ot_6', 'treasurer', 'Treasurer', 'p_tony', 'Tony Chen', null, '', 6),
+  officer('ot_7', 'saa', 'Sergeant at Arms', 'p_sabrinalin', 'Sabrina Lin', 'p_joe', 'Joe Lin', 7),
 ]
 
 // ── Time control rules (seeded from config defaults) ─────────────────────────

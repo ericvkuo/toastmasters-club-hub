@@ -29,27 +29,37 @@ begin
   )
   on conflict (id) do nothing;
 
-  -- ── people ──
-  insert into people (club_id, display_name_en, display_name_zh, sort_order, bio) values
-    (v_club, 'Emma Liu', '劉', 1, 'Club President 2025–2026.'),
-    (v_club, 'Eric Kuo', '郭', 2, 'VP Education.'),
-    (v_club, 'Winnie Lai', '賴', 3, null),
-    (v_club, 'Joe Lin', '林', 4, 'VP Membership.'),
-    (v_club, 'Tony Chen', '陳', 5, null),
-    (v_club, 'Trini Ding', '丁', 6, null),
-    (v_club, 'Alice Chin', '金', 7, null),
-    (v_club, 'Cindy Tsai', '蔡', 8, null),
-    (v_club, 'Yun-ling Wang', '王韻伶', 9, null),
-    (v_club, 'Alex Wang', '王', 10, null),
-    (v_club, 'Monica Chiang', '江', 11, null),
-    (v_club, 'John Wen', '溫', 12, null),
-    (v_club, 'Andrew Chen', '陳', 13, null),
-    (v_club, 'Sabrina Lin', '林', 14, null),
-    (v_club, 'Mike Yang', '楊', 15, null),
-    (v_club, 'Debby Ho', '何', 16, null),
-    (v_club, 'Judy Hsu', '許', 17, null),
-    (v_club, 'Patsy Wu', '吳', 18, null),
-    (v_club, 'Jonathan Jou', '周', 19, null)
+  -- ── people (28 paid members from Club-Membership20260710.csv; alphabetical) ──
+  -- Chinese names not tracked yet (null); joined_date = "Member of Club Since".
+  insert into people (club_id, display_name_en, sort_order, joined_date) values
+    (v_club, 'Alex Wang', 1, date '2025-04-01'),
+    (v_club, 'Alice Chin', 2, date '2025-03-01'),
+    (v_club, 'Cindy Tsai', 3, date '2025-04-01'),
+    (v_club, 'Debby Ho', 4, date '2014-10-01'),
+    (v_club, 'Emma Liu', 5, date '2017-04-01'),
+    (v_club, 'Eric Kuo', 6, date '2024-05-01'),
+    (v_club, 'Gary Tseng', 7, date '2025-06-01'),
+    (v_club, 'James Lee', 8, date '2022-05-01'),
+    (v_club, 'Jerry Hsu', 9, date '2015-07-01'),
+    (v_club, 'Joe Lin', 10, date '2023-12-01'),
+    (v_club, 'John Wen', 11, date '2004-10-01'),
+    (v_club, 'Jude Wei', 12, date '2021-10-01'),
+    (v_club, 'Judy Hsu', 13, date '2026-02-01'),
+    (v_club, 'Karida Chen', 14, date '2026-06-01'),
+    (v_club, 'Kevin Chen', 15, date '2023-09-01'),
+    (v_club, 'Maria Chen', 16, date '2014-06-01'),
+    (v_club, 'Mike Yang', 17, date '1994-08-01'),
+    (v_club, 'Monica Chiang', 18, date '1999-04-01'),
+    (v_club, 'Patsy Wu', 19, date '2021-06-01'),
+    (v_club, 'Po-Hsin Huang', 20, date '2025-02-01'),
+    (v_club, 'Sabrina Ke', 21, date '2025-06-01'),
+    (v_club, 'Sabrina Lin', 22, date '2025-10-01'),
+    (v_club, 'Sterling Hsiao', 23, date '2005-10-01'),
+    (v_club, 'Tony Chen', 24, date '2021-05-01'),
+    (v_club, 'Trini Hai Hwa Ding', 25, date '1995-08-01'),
+    (v_club, 'Winnie Lai', 26, date '2025-08-01'),
+    (v_club, 'Yuri Chen', 27, date '2023-07-01'),
+    (v_club, 'Yun-Ling Wang', 28, date '2018-06-01')
   on conflict do nothing;
 
   -- ── meetings ──
@@ -136,16 +146,16 @@ begin
   values (m_cur, 'Kirs Jou (GTD)', 'Emma Liu', 'All', 'Cindy Tsai',
           'The It''s a Marathon, Not a Sprint Before, 2026/3/12');
 
-  -- officer team (linked to roster people by name)
+  -- officer team 2026 (from CSV "Current Position"; linked to roster people by name)
   insert into officer_team (club_id, role_label, role_key, lead_person_id, lead_name, deputy_person_id, deputy_name, sort_order)
   values
-    (v_club,'President','president', (select id from people where club_id=v_club and display_name_en='Emma Liu'),'Emma Liu', null,'',1),
-    (v_club,'Vice President Education','vpe',(select id from people where club_id=v_club and display_name_en='Eric Kuo'),'Eric Kuo',(select id from people where club_id=v_club and display_name_en='Winnie Lai'),'Winnie Lai',2),
-    (v_club,'Vice President Membership','vpm',(select id from people where club_id=v_club and display_name_en='Joe Lin'),'Joe Lin', null,'',3),
-    (v_club,'Vice President Relations','vpr',(select id from people where club_id=v_club and display_name_en='Tony Chen'),'Tony Chen',(select id from people where club_id=v_club and display_name_en='Trini Ding'),'Trini Ding',4),
-    (v_club,'Secretary','secretary',(select id from people where club_id=v_club and display_name_en='Alice Chin'),'Alice Chin',(select id from people where club_id=v_club and display_name_en='Cindy Tsai'),'Cindy Tsai',5),
-    (v_club,'Treasurer','treasurer',(select id from people where club_id=v_club and display_name_en='Yun-ling Wang'),'Yun-ling Wang',(select id from people where club_id=v_club and display_name_en='Alex Wang'),'Alex Wang',6),
-    (v_club,'Seg-at-Arms','saa',(select id from people where club_id=v_club and display_name_en='Monica Chiang'),'Monica Chiang',(select id from people where club_id=v_club and display_name_en='John Wen'),'John Wen',7);
+    (v_club,'President','president', (select id from people where club_id=v_club and display_name_en='Eric Kuo'),'Eric Kuo', null,'',1),
+    (v_club,'Vice President Education','vpe',(select id from people where club_id=v_club and display_name_en='Emma Liu'),'Emma Liu',(select id from people where club_id=v_club and display_name_en='Judy Hsu'),'Judy Hsu',2),
+    (v_club,'Vice President Membership','vpm',(select id from people where club_id=v_club and display_name_en='Winnie Lai'),'Winnie Lai',(select id from people where club_id=v_club and display_name_en='Sabrina Ke'),'Sabrina Ke',3),
+    (v_club,'Vice President Public Relations','vpr',(select id from people where club_id=v_club and display_name_en='Cindy Tsai'),'Cindy Tsai', null,'',4),
+    (v_club,'Secretary','secretary',(select id from people where club_id=v_club and display_name_en='John Wen'),'John Wen', null,'',5),
+    (v_club,'Treasurer','treasurer',(select id from people where club_id=v_club and display_name_en='Tony Chen'),'Tony Chen', null,'',6),
+    (v_club,'Sergeant at Arms','saa',(select id from people where club_id=v_club and display_name_en='Sabrina Lin'),'Sabrina Lin',(select id from people where club_id=v_club and display_name_en='Joe Lin'),'Joe Lin',7);
 
   -- time control rules (matches config.timeControlDefaults)
   insert into time_control_rules (club_id, category, category_zh, max_minutes, green, yellow, red, bell, note, sort_order) values
