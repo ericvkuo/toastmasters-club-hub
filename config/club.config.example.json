@@ -47,6 +47,12 @@
     "joinBlurbZh": ""
   },
 
+  "// auth": "Which sign-in methods the login screen offers. Enable googleSignIn only after configuring the Google provider in Supabase.",
+  "auth": {
+    "emailMagicLink": true,
+    "googleSignIn": false
+  },
+
   "// openRoleMarker": "Text shown for an unfilled role slot.",
   "openRoleMarker": "Still available!",
 

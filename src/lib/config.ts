@@ -91,6 +91,10 @@ export interface ClubConfig {
     joinBlurbEn: string
     joinBlurbZh: string
   }
+  auth: {
+    emailMagicLink: boolean
+    googleSignIn: boolean
+  }
   openRoleMarker: string
   roles: RoleDef[]
   programRowTypes: RowTypeDef[]

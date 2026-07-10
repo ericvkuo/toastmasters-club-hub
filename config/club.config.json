@@ -41,6 +41,11 @@
     "joinBlurbZh": "歡迎洽詢幹部了解會員福利！"
   },
 
+  "auth": {
+    "emailMagicLink": true,
+    "googleSignIn": false
+  },
+
   "openRoleMarker": "Still available!",
 
   "roles": [

@@ -16,13 +16,15 @@ A user's role lives in `profiles.role`. Logged-out visitors are treated as
 
 ## Sign-in methods
 
-Both are enabled; the user picks on the login screen:
+Which methods appear on the login screen is config-driven (`config.auth`):
 
-- **Email magic-link** — `supabase.auth.signInWithOtp(...)`.
-- **Google** — `supabase.auth.signInWithOAuth({ provider: 'google' })`.
+- **Email magic-link** — `supabase.auth.signInWithOtp(...)` (`auth.emailMagicLink`, on).
+- **Google** — `supabase.auth.signInWithOAuth({ provider: 'google' })`
+  (`auth.googleSignIn`). **Currently off** — the button is hidden until the Google
+  provider is configured in Supabase; flip the flag to re-enable it.
 
-Configuration of these providers happens in the Supabase dashboard — see
-[Supabase setup](../guides/supabase-setup.md).
+The client supports both; the provider itself is configured in the Supabase
+dashboard — see [Supabase setup](../guides/supabase-setup.md).
 
 ## How it works in code
 

@@ -56,6 +56,15 @@ The typed shape is `ClubConfig` in
 | `joinCtaEn` / `joinCtaZh` | string | "Join Us NOW!" CTA. |
 | `joinBlurbEn` / `joinBlurbZh` | string | Supporting line. |
 
+## `auth`
+
+Which sign-in methods the login screen offers.
+
+| Field | Type | Notes |
+| --- | --- | --- |
+| `emailMagicLink` | boolean | Show the email magic-link form (default `true`). |
+| `googleSignIn` | boolean | Show the "Continue with Google" button. Keep `false` until the Google provider is configured in Supabase, or users hit an error. |
+
 ## `roles[]` — the meeting role set
 
 The club's roles. **Config-driven, not a DB enum**, so each club defines its own.
