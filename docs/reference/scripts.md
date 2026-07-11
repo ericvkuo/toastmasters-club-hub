@@ -11,6 +11,16 @@ Defined in [`package.json`](../../package.json).
 | `npm run test` | Run Vitest unit tests (pure logic, e.g. the agenda assembler). |
 | `npm run test:watch` | Vitest in watch mode. |
 | `npm run lint:club-strings` | Fail if any club-specific value leaked into `src/`. |
+| `npm run db:start` | Boot the local Supabase stack in Docker (needs Docker running). |
+| `npm run db:stop` | Stop the local Supabase containers (data preserved). |
+| `npm run db:reset` | Drop the local DB, re-apply all migrations, re-seed `seed.sql`. |
+| `npm run db:status` | Print local stack URLs + keys (API, DB, Studio, email inbox). |
+
+## Local Supabase (`db:*`)
+
+Wrappers around the Supabase CLI for an **isolated local database** so dev never
+touches prod. Requires Docker + the Supabase CLI. Full walkthrough:
+[Local Supabase guide](../guides/local-supabase.md).
 
 ## `lint:club-strings` (the prime-directive gate)
 

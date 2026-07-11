@@ -45,6 +45,7 @@ When you touch the left column, update the right column **in the same change**.
 | `src/App.tsx` routes / `src/pages/*` | [reference/routes.md](../reference/routes.md) |
 | `src/lib/auth.tsx`, `ProtectedRoute.tsx` | [architecture/auth-and-roles.md](../architecture/auth-and-roles.md), [reference/routes.md](../reference/routes.md) |
 | `package.json` scripts / `scripts/*` | [reference/scripts.md](../reference/scripts.md) |
+| `supabase/config.toml`, local-dev `db:*` scripts | [guides/local-supabase.md](../guides/local-supabase.md), [reference/scripts.md](../reference/scripts.md) |
 | `.github/workflows/*`, `.claude/settings.json`, `.claude/hooks/*`, branch/PR rules | [contributing/workflow.md](./workflow.md) (and CLAUDE.md ▸ Development workflow) |
 | `public/_redirects`, `_headers`, deploy config | [guides/deploy-cloudflare.md](../guides/deploy-cloudflare.md) |
 | Anything touching how a club sets up | [guides/fork-for-your-club.md](../guides/fork-for-your-club.md), [guides/supabase-setup.md](../guides/supabase-setup.md) |

@@ -34,6 +34,7 @@ gets you to the right page fast:
 - [Quick start](./guides/quick-start.md) — run the app locally in preview mode.
 - [Fork this for your club](./guides/fork-for-your-club.md) — from clone to live site.
 - [Supabase setup](./guides/supabase-setup.md) — create the backend, apply schema, seed.
+- [Local Supabase](./guides/local-supabase.md) — an isolated dev database in Docker.
 - [Deploy to Cloudflare Pages](./guides/deploy-cloudflare.md) — build, env, custom domain.
 - [Officer handbook](./guides/officer-handbook.md) — using the admin UI day to day.
 

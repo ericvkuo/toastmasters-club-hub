@@ -11,7 +11,11 @@
     "typecheck": "tsc -b --noEmit",
     "lint:club-strings": "node scripts/check-club-strings.mjs",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset",
+    "db:status": "supabase status"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.45.0",

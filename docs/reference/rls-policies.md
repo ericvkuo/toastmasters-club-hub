@@ -5,6 +5,17 @@ it). Defined in
 [`supabase/migrations/0002_rls.sql`](../../supabase/migrations/0002_rls.sql).
 Conceptual model: [Auth & roles](../architecture/auth-and-roles.md).
 
+Two Postgres layers work together, and you need **both**:
+
+1. **Table grants** — do the API roles (`anon`, `authenticated`) have
+   `SELECT`/`INSERT`/… on the table at all? Set once in
+   [`0006_api_grants.sql`](../../supabase/migrations/0006_api_grants.sql).
+2. **RLS policies** — of the rows they *can* reach, which are actually visible /
+   writable? Set in `0002_rls.sql`.
+
+A missing grant fails first, with `permission denied for table` (SQLSTATE
+`42501`) — before any policy runs. See [API grants](#api-grants) below.
+
 ## Helper functions
 
 `SECURITY DEFINER` functions (avoid RLS recursion on `profiles`):
@@ -38,6 +49,30 @@ Conceptual model: [Auth & roles](../architecture/auth-and-roles.md).
 
 "everyone" = anon + authenticated. "member+" = member or officer.
 
+## API grants
+
+RLS only runs once a role is allowed to touch the table. The base privileges are
+granted explicitly in
+[`0006_api_grants.sql`](../../supabase/migrations/0006_api_grants.sql):
+
+| Role | Granted on `public` tables | Then gated by RLS to… |
+| --- | --- | --- |
+| `anon` | `SELECT` | only rows a `*_public_read` policy allows (e.g. `meetings`, `people`) |
+| `authenticated` | `SELECT`, `INSERT`, `UPDATE`, `DELETE` | member/officer/author policies |
+
+Granting `anon` `SELECT` on *every* table is safe: tables without a public read
+policy (the "member+" rows above) return **zero rows** to a guest — RLS is the
+gate, the grant is just the door.
+
+The migration also sets `alter default privileges`, so **tables added by later
+migrations inherit these grants automatically** — you don't repeat the grant per
+table, only the RLS policies.
+
+> **Why this exists:** Supabase's newer default stopped auto-granting the API
+> roles. Our prod project predates that and had the grants implicitly, so the gap
+> only surfaced on a fresh database (local `supabase db reset` / a new fork),
+> which failed with `permission denied for table`. `0006` makes it reproducible.
+
 ## Why agenda internals are member-only
 
 Per the brief, a **guest** sees only flyer-level public info (meeting
@@ -63,3 +98,8 @@ When you add a table or change who may touch it:
    `<table>_public_read` / `<table>_member_read` / `<table>_officer_all`).
 3. Update this matrix and [Auth & roles](../architecture/auth-and-roles.md).
 4. If a new role concept is introduced, update the helper functions.
+
+Table **grants** are handled automatically for new tables by the
+`alter default privileges` in [`0006_api_grants.sql`](../../supabase/migrations/0006_api_grants.sql),
+so you normally only write the RLS policies. Verify a fresh DB works with
+`npm run db:reset` (see [Local Supabase](../guides/local-supabase.md)).

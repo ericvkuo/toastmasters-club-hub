@@ -24,8 +24,10 @@ Open the SQL editor and run each file's contents, in order:
 3. [`supabase/migrations/0003_storage.sql`](../../supabase/migrations/0003_storage.sql) — `assets` + `headshots` buckets and policies.
 4. [`supabase/migrations/0004_speech_purposes.sql`](../../supabase/migrations/0004_speech_purposes.sql) — speech purpose + evaluator fields (for "The ENGAGING Present").
 5. [`supabase/migrations/0005_member_allowlist.sql`](../../supabase/migrations/0005_member_allowlist.sql) — `people.email` + members-only signup trigger.
+6. [`supabase/migrations/0006_api_grants.sql`](../../supabase/migrations/0006_api_grants.sql) — explicit table grants for the API roles (required on databases created under Supabase's newer no-auto-grant default; idempotent on older ones).
 
-(Or use the Supabase CLI and treat these as migrations.)
+(Or use the Supabase CLI and treat these as migrations — `supabase db reset`
+locally, or apply the SQL in the dashboard for prod.)
 
 ## 3. Seed data
 
