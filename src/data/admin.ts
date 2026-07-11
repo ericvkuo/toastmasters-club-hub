@@ -55,6 +55,7 @@ export function createPerson(p: Partial<Person>): Promise<Person> {
     joined_date: p.joined_date ?? null,
     is_active: p.is_active ?? true,
     sort_order: p.sort_order ?? 0,
+    email: p.email ?? null,
   })
 }
 export const updatePerson = (id: string, patch: Partial<Person>) => updateRow<Person>('people', id, patch)

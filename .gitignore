@@ -14,8 +14,9 @@ dist-ssr
 .env.*
 !.env.example
 
-# Membership exports — contain member PII (emails, phones, addresses). Keep local only.
+# Membership exports + PII-bearing SQL — keep local only, never commit.
 *.csv
+*.local.sql
 
 # editor / OS
 .DS_Store

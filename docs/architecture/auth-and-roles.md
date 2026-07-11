@@ -46,14 +46,34 @@ components/Nav.tsx              shows Sign in / My Dashboard / Admin / Sign out
 - In **preview/seed mode** auth is disabled (`authEnabled = false`); protected
   routes show a "sign-in unavailable" notice instead of redirecting.
 
-## New-user flow & first-officer bootstrap
+## Members-only sign-in (the roster is the allowlist)
 
-- A Postgres trigger (`handle_new_user`, in `0001_schema.sql`) creates a
-  `profiles` row with role `member` on signup.
-- There is no officer initially, so the first one is promoted by hand:
-  sign in once, then run
-  [`supabase/bootstrap_first_officer.sql`](../../supabase/bootstrap_first_officer.sql)
-  (set the email + `clubId`). After that, officers can promote others.
+Sign-in is open to anyone to *authenticate*, but only **roster members get
+access**. The `handle_new_user` trigger (rewritten in `0005_member_allowlist.sql`)
+matches the new account's email against active `people.email`:
+
+- **match** → role `member`, auto-linked to that person (`person_id` + `club_id`),
+- **no match** → role `guest` (public pages only).
+
+A signed-in non-member sees a "not on the member roster" banner (Layout) and the
+member/officer routes show a notice instead of content — RLS also denies them any
+private data because it keys off `profiles.role`. This applies to **both**
+magic-link and Google. Officers manage the allowlist via the roster editor
+(`people.email`); load the initial list once (see
+[Supabase setup](../guides/supabase-setup.md)).
+
+> Caveat: the sign-in email must match the roster email. For **Google** that's the
+> Google-account email; members whose roster email isn't a Google account should
+> use **magic-link**. If someone signed in *before* their email was added, an
+> officer sets their email then updates their `profiles.role` (or they re-check
+> with support), since the trigger only fires on first signup.
+
+## First-officer bootstrap
+
+There is no officer initially, so the first one is promoted by hand: sign in
+once, then run
+[`supabase/bootstrap_first_officer.sql`](../../supabase/bootstrap_first_officer.sql)
+(set the email + `clubId`). After that, officers can promote others.
 
 ## RLS alignment
 

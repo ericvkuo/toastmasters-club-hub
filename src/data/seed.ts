@@ -64,6 +64,8 @@ function person(
     joined_date: joinedDate,
     is_active: true,
     sort_order: sort,
+    // Emails are PII and kept out of git; loaded into the DB separately.
+    email: null,
   }
 }
 

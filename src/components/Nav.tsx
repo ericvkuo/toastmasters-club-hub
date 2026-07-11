@@ -37,13 +37,27 @@ function LocaleToggle() {
 
 function AuthLinks({ onNavigate }: { onNavigate?: () => void }) {
   const { locale } = useLocale()
-  const { authEnabled, role, signOut } = useAuth()
+  const { authEnabled, role, session, signOut } = useAuth()
   if (!authEnabled) return null
 
   const linkCls =
     'flex items-center min-h-11 px-3 py-2 rounded-md text-sm font-medium text-brand-ink/70 transition-colors hover:text-brand hover:bg-brand/5'
 
   if (role === 'guest') {
+    // Logged-in non-member (email not on the roster) → offer sign out, not sign in.
+    if (session) {
+      return (
+        <button
+          className={linkCls + ' w-full text-left'}
+          onClick={() => {
+            signOut()
+            onNavigate?.()
+          }}
+        >
+          {pickLocale(locale, 'Sign out', '登出')}
+        </button>
+      )
+    }
     return (
       <NavLink to="/login" className={linkCls} onClick={onNavigate}>
         {pickLocale(locale, 'Sign in', '登入')}

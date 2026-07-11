@@ -23,6 +23,7 @@ Open the SQL editor and run each file's contents, in order:
 2. [`supabase/migrations/0002_rls.sql`](../../supabase/migrations/0002_rls.sql) — Row Level Security policies.
 3. [`supabase/migrations/0003_storage.sql`](../../supabase/migrations/0003_storage.sql) — `assets` + `headshots` buckets and policies.
 4. [`supabase/migrations/0004_speech_purposes.sql`](../../supabase/migrations/0004_speech_purposes.sql) — speech purpose + evaluator fields (for "The ENGAGING Present").
+5. [`supabase/migrations/0005_member_allowlist.sql`](../../supabase/migrations/0005_member_allowlist.sql) — `people.email` + members-only signup trigger.
 
 (Or use the Supabase CLI and treat these as migrations.)
 
@@ -31,6 +32,13 @@ Open the SQL editor and run each file's contents, in order:
 Run [`supabase/seed/seed.sql`](../../supabase/seed/seed.sql) **once**. Edit it
 first if your `clubId` differs from `china-5844-67`, and replace the demo data
 with your club's. Re-running duplicates meetings — seed once, or truncate first.
+
+**Load member sign-in emails** (for the members-only allowlist): emails are PII
+and are **not** in the committed seed. Load them once — either enter each
+person's email in the officer roster editor, or run a private
+`supabase/seed/member_emails.local.sql` (gitignored) of `update people set
+email…` statements. Do this **before** members start signing in, so nobody is
+mislabelled `guest`.
 
 The same data exists as a TS fixture (`src/data/seed.ts`) used for preview mode;
 keep the two in sync if you change one.

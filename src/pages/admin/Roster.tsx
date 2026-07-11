@@ -21,6 +21,7 @@ function PersonRow({ person, onChanged }: { person: Person; onChanged: () => voi
         display_name_en: p.display_name_en,
         display_name_zh: p.display_name_zh,
         bio: p.bio,
+        email: p.email,
         is_active: p.is_active,
         sort_order: p.sort_order,
       })
@@ -73,7 +74,14 @@ function PersonRow({ person, onChanged }: { person: Person; onChanged: () => voi
           placeholder="Name (ZH)"
         />
         <input
-          className={`${inputClass} sm:col-span-2`}
+          className={inputClass}
+          type="email"
+          value={p.email ?? ''}
+          onChange={(e) => set({ email: e.target.value })}
+          placeholder="Sign-in email (allowlist)"
+        />
+        <input
+          className={inputClass}
           value={p.bio ?? ''}
           onChange={(e) => set({ bio: e.target.value })}
           placeholder="Short bio"

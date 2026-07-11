@@ -17,6 +17,8 @@ export interface Person {
   joined_date: string | null
   is_active: boolean
   sort_order: number
+  /** Sign-in allowlist (0005): matched to the auth email to grant membership. */
+  email: string | null
 }
 
 export interface Meeting {

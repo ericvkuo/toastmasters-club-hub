@@ -17,7 +17,7 @@ export default function ProtectedRoute({
   minRole: Role
   children: ReactNode
 }) {
-  const { loading, role, authEnabled } = useAuth()
+  const { loading, role, authEnabled, session } = useAuth()
   const location = useLocation()
 
   if (!authEnabled) {
@@ -43,9 +43,27 @@ export default function ProtectedRoute({
   }
 
   if (RANK[role] < RANK[minRole]) {
-    if (role === 'guest') {
+    // Not logged in at all → send to sign-in.
+    if (!session) {
       return <Navigate to="/login" state={{ from: location.pathname }} replace />
     }
+    // Logged in but not a recognized member → email isn't on the roster.
+    if (role === 'guest') {
+      return (
+        <PageContainer>
+          <div className="mx-auto max-w-md py-16 text-center">
+            <h1 className="font-heading text-xl font-bold tracking-tight text-brand-ink">
+              Not a club member yet
+            </h1>
+            <div className="mt-4 rounded-lg border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-sm text-amber-800">
+              You're signed in, but this email isn't on the club member roster, so
+              member pages aren't available. Ask a club officer to add your email.
+            </div>
+          </div>
+        </PageContainer>
+      )
+    }
+    // Logged-in member trying to reach an officer-only page.
     return (
       <PageContainer>
         <div className="mx-auto max-w-md py-16 text-center">

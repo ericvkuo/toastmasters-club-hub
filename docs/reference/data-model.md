@@ -42,11 +42,16 @@ logo_url`. Seeded so multi-tenant is possible later.
 ### `people`
 Roster. Powers the Members page **and** the pick-list officers assign from.
 `id, club_id, display_name_en, display_name_zh, headshot_url, bio, joined_date,
-is_active, sort_order`.
+is_active, sort_order`. `email` (added in `0005`) is the **sign-in allowlist**:
+a new account only becomes a member if its auth email matches an active person's
+`email`. Emails are PII — kept out of git; load them separately (see
+[Supabase setup](../guides/supabase-setup.md)).
 
 ### `profiles`
-One row per auth user. `id (=auth.users.id), club_id, person_id, role`. Created
-by the `handle_new_user` trigger on signup (default `member`).
+One row per auth user. `id (=auth.users.id), club_id, person_id, role`. Created by
+the `handle_new_user` trigger on signup: if the auth email matches an active
+`people.email` → role `member` + auto-linked `person_id`/`club_id`; otherwise role
+`guest` (public pages only). See [Auth & roles](../architecture/auth-and-roles.md).
 
 ### `meetings`
 `id, club_id, meeting_no, date, theme, question, notes, status, attend_members,
