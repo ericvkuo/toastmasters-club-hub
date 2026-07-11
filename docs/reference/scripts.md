@@ -8,6 +8,8 @@ Defined in [`package.json`](../../package.json).
 | `npm run build` | `tsc -b` (type-check) **then** `vite build` → `dist/`. |
 | `npm run preview` | Serve the production build locally. |
 | `npm run typecheck` | Type-check only (no emit). |
+| `npm run test` | Run Vitest unit tests (pure logic, e.g. the agenda assembler). |
+| `npm run test:watch` | Vitest in watch mode. |
 | `npm run lint:club-strings` | Fail if any club-specific value leaked into `src/`. |
 
 ## `lint:club-strings` (the prime-directive gate)

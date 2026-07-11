@@ -1,0 +1,26 @@
+name: CI
+
+# Gate every PR into main (and pushes to main) on the same checks we run locally:
+# the prime-directive lint, the pure-logic tests, and a type-checked build.
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Prime-directive gate (no hardcoded club strings/colors)
+        run: npm run lint:club-strings
+      - name: Unit tests
+        run: npm run test
+      - name: Type-check + build
+        run: npm run build
