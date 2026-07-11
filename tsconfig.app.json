@@ -25,5 +25,6 @@
       "@config/*": ["config/*"]
     }
   },
-  "include": ["src", "config"]
+  "include": ["src", "config"],
+  "exclude": ["src/**/*.test.ts"]
 }

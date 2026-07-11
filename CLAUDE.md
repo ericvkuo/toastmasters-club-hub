@@ -46,15 +46,34 @@ The critical ones:
 - **RLS is the real authorization** — add policies in `0002_rls.sql` for any new
   table; `club_id` on every club-scoped table.
 
+## Development workflow (the app is LIVE — `main` auto-deploys to prod)
+
+Full guide: [docs/contributing/workflow.md](./docs/contributing/workflow.md). The rules:
+
+- **Never commit or push to `main` directly.** `main` auto-deploys to
+  production (`china-tmc.castorbase.com`). Work on a branch:
+  `git switch -c feat/…` (or `fix/`, `docs/`, `chore/`).
+- **Ship via PR.** Push the branch, let **Cloudflare build a preview**, review the
+  preview, then merge to `main` only when CI is green and Eric approves.
+- **A PreToolUse hook enforces this** (`.claude/hooks/pre-bash-guard.mjs`): it
+  blocks commits on `main`, direct pushes to `origin main`, force-adding PII
+  files, and commits that fail `lint:club-strings`.
+- **Local testing must not touch prod data.** Prefer Supabase CLI local dev (or a
+  staging project); the shared prod DB is not a sandbox. See the workflow doc.
+- **Migrations are append-only + numbered** (`000N_*.sql`); never edit an applied
+  one. Update `src/lib/types.ts` in the same change.
+
 ## Before committing (definition of done)
 
 ```bash
 npm run lint:club-strings   # prime-directive gate — must pass
+npm run test                # pure-logic unit tests — must pass
 npm run build               # type-check + build — must pass
 ```
 
 Plus the doc checklist in
 [maintaining-docs.md](./docs/contributing/maintaining-docs.md#checklist-before-committing).
+CI runs all three on every PR to `main`.
 
 ## Commit rules
 
@@ -62,7 +81,7 @@ Plus the doc checklist in
 - Stage files explicitly by path; never `git add -A`/`git add .`.
 - Only commit work you authored in this task; if the tree has unrelated changes,
   surface them, don't bundle them.
-- Commit/push only when the user asks.
+- Commit/push only when the user asks; open a PR rather than merging to `main`.
 
 ## Where things live (quick map)
 

@@ -53,6 +53,7 @@ gets you to the right page fast:
 - [Auth & roles](./architecture/auth-and-roles.md) — sessions, gating, RLS alignment.
 
 ### Contributing
+- [Development workflow](./contributing/workflow.md) — branches, PRs, previews, local testing, CI.
 - [Maintaining the docs](./contributing/maintaining-docs.md) — the doc↔code map and rules.
 - [Code conventions](./contributing/code-conventions.md) — house style and invariants.
 
