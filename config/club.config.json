@@ -43,7 +43,7 @@
 
   "auth": {
     "emailMagicLink": true,
-    "googleSignIn": false
+    "googleSignIn": true
   },
 
   "openRoleMarker": "Still available!",
